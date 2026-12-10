@@ -140,6 +140,18 @@
       padding: 2px;
     }
 
+    /* Card Gradient Merge: Top cuisine color merging smoothly into page background */
+    .card-gradient-merge {
+      background: linear-gradient(180deg, var(--card-top-bg) 0%, var(--card-top-bg) 42%, #FAF7F2 100%);
+    }
+    body.dark-mode .card-gradient-merge {
+      background: linear-gradient(180deg, var(--card-top-bg) 0%, var(--card-top-bg) 36%, #0E0E10 100%);
+    }
+    .step-card.step-checked {
+      opacity: 0.55;
+      text-decoration: line-through;
+    }
+
     /* Custom range slider styling */
     input[type=range] {
       accent-color: #E53935;
@@ -1152,14 +1164,18 @@
             class="w-full cursor-pointer h-2 bg-stone-200 rounded-lg"
           >
           
-          <!-- Stepped Labels -->
-          <div class="flex justify-between text-[10px] font-bold text-[#4A4A4A] px-1">
-            <span>1</span>
-            <span>2</span>
-            <span>3</span>
-            <span>5</span>
-            <span>7</span>
-            <span>10</span>
+          <!-- Stepped Labels (1-10 aligned 1:1 with slider stops & clickable) -->
+          <div class="flex justify-between text-[10px] font-bold text-[#4A4A4A] px-1 select-none">
+            <button type="button" onclick="document.getElementById('servings-slider').value=1; updateServingsSlider(1)" class="w-4 text-center hover:text-[#E53935] cursor-pointer">1</button>
+            <button type="button" onclick="document.getElementById('servings-slider').value=2; updateServingsSlider(2)" class="w-4 text-center hover:text-[#E53935] cursor-pointer">2</button>
+            <button type="button" onclick="document.getElementById('servings-slider').value=3; updateServingsSlider(3)" class="w-4 text-center hover:text-[#E53935] cursor-pointer">3</button>
+            <button type="button" onclick="document.getElementById('servings-slider').value=4; updateServingsSlider(4)" class="w-4 text-center hover:text-[#E53935] cursor-pointer">4</button>
+            <button type="button" onclick="document.getElementById('servings-slider').value=5; updateServingsSlider(5)" class="w-4 text-center hover:text-[#E53935] cursor-pointer">5</button>
+            <button type="button" onclick="document.getElementById('servings-slider').value=6; updateServingsSlider(6)" class="w-4 text-center hover:text-[#E53935] cursor-pointer">6</button>
+            <button type="button" onclick="document.getElementById('servings-slider').value=7; updateServingsSlider(7)" class="w-4 text-center hover:text-[#E53935] cursor-pointer">7</button>
+            <button type="button" onclick="document.getElementById('servings-slider').value=8; updateServingsSlider(8)" class="w-4 text-center hover:text-[#E53935] cursor-pointer">8</button>
+            <button type="button" onclick="document.getElementById('servings-slider').value=9; updateServingsSlider(9)" class="w-4 text-center hover:text-[#E53935] cursor-pointer">9</button>
+            <button type="button" onclick="document.getElementById('servings-slider').value=10; updateServingsSlider(10)" class="w-4 text-center hover:text-[#E53935] cursor-pointer">10</button>
           </div>
         </div>
 
@@ -1296,75 +1312,34 @@
     </div>
   </div>
 
-  <!-- ================= INTERACTIVE 36s MICRO-REEL MODAL ================= -->
+    <!-- ================= YOUTUBE SHORT MODAL (With Back to App Navigation) ================= -->
   <div id="reel-modal" class="hidden fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4 backdrop-blur-sm">
     <div class="bg-stone-950 text-white w-full max-w-sm rounded-[32px] overflow-hidden border border-stone-700/80 shadow-2xl flex flex-col relative" style="height: 600px;">
-      
-      <!-- Top Segmented Story Progress Bars -->
-      <div class="px-3.5 pt-3 pb-1.5 bg-stone-950/95 z-20 space-y-2">
-        <div id="reel-progress-bars" class="grid grid-cols-5 gap-1.5">
-          <div class="h-1 rounded-full bg-white/20 overflow-hidden"><div class="reel-seg-fill h-full bg-white w-0 transition-none"></div></div>
-          <div class="h-1 rounded-full bg-white/20 overflow-hidden"><div class="reel-seg-fill h-full bg-white w-0 transition-none"></div></div>
-          <div class="h-1 rounded-full bg-white/20 overflow-hidden"><div class="reel-seg-fill h-full bg-white w-0 transition-none"></div></div>
-          <div class="h-1 rounded-full bg-white/20 overflow-hidden"><div class="reel-seg-fill h-full bg-white w-0 transition-none"></div></div>
-          <div class="h-1 rounded-full bg-white/20 overflow-hidden"><div class="reel-seg-fill h-full bg-white w-0 transition-none"></div></div>
-        </div>
 
-        <!-- Header Bar -->
-        <div class="flex justify-between items-center gap-2">
-          <div class="flex items-center gap-2 min-w-0">
-            <span class="w-2 h-2 rounded-full bg-[#E53935] animate-pulse shrink-0"></span>
-            <span id="modal-dish-title" class="font-baloo font-bold text-sm truncate">Recipe Reel</span>
-          </div>
-          <div class="flex items-center gap-1.5 shrink-0">
-            <span id="reel-timer-readout" class="text-[10px] font-mono font-bold text-stone-300 bg-white/10 px-2 py-0.5 rounded-full">0:00 / 0:36</span>
-            <button onclick="toggleReelPlayPause()" id="reel-play-btn" title="Play / Pause" class="w-7 h-7 bg-stone-800 hover:bg-stone-700 rounded-full flex items-center justify-center text-stone-200 cursor-pointer">
-              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
-            </button>
-            <button onclick="closeReelModal()" title="Close Reel" class="w-7 h-7 bg-stone-800 hover:bg-stone-700 rounded-full flex items-center justify-center text-stone-300 cursor-pointer">
-              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
-            </button>
-          </div>
-        </div>
+      <!-- Header Bar with Back to App button -->
+      <div class="px-3.5 py-3 bg-stone-950/95 z-20 border-b border-stone-800 flex justify-between items-center gap-2">
+        <button type="button" onclick="closeReelModal()" class="px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-extrabold flex items-center gap-1.5 transition cursor-pointer shrink-0">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+          <span>Back to App</span>
+        </button>
+        <span id="modal-dish-title" class="font-baloo font-bold text-xs text-stone-300 truncate">YouTube Short</span>
+        <button onclick="closeReelModal()" title="Close Reel" class="w-7 h-7 bg-stone-800 hover:bg-stone-700 rounded-full flex items-center justify-center text-stone-300 cursor-pointer shrink-0">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
       </div>
 
-      <!-- Stage: Interactive 36s Visual Storyboard + Optional YouTube Iframe -->
-      <div class="flex-1 relative overflow-hidden flex flex-col">
-        <!-- Storyboard Stage (Works 100% offline & in side panel) -->
-        <div id="reel-storyboard-stage" class="flex-1 relative flex flex-col justify-between p-5 overflow-hidden select-none">
-          <!-- Tap Zones for Prev / Next Slide -->
-          <button type="button" onclick="prevReelSlide()" aria-label="Previous step" class="absolute inset-y-0 left-0 w-1/4 z-10 cursor-pointer bg-transparent"></button>
-          <button type="button" onclick="nextReelSlide()" aria-label="Next step" class="absolute inset-y-0 right-0 w-1/4 z-10 cursor-pointer bg-transparent"></button>
-
-          <!-- Dynamic Scene Content -->
-          <div id="reel-scene-content" class="relative z-20 flex-1 flex flex-col justify-between pointer-events-none"></div>
-
-          <!-- Bottom Quick Controls Inside Stage -->
-          <div class="relative z-20 flex items-center justify-between pt-3">
-            <button type="button" onclick="prevReelSlide()" class="px-2.5 py-1 rounded-full bg-black/30 hover:bg-black/50 text-white text-[11px] font-bold backdrop-blur-xs transition cursor-pointer flex items-center gap-1">
-              <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
-              <span>Prev</span>
-            </button>
-            <span id="reel-slide-label" class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-black/30 text-white/90 backdrop-blur-xs">Scene 1 / 5</span>
-            <button type="button" onclick="nextReelSlide()" class="px-2.5 py-1 rounded-full bg-black/30 hover:bg-black/50 text-white text-[11px] font-bold backdrop-blur-xs transition cursor-pointer flex items-center gap-1">
-              <span>Next</span>
-              <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
-            </button>
-          </div>
-        </div>
-
-        <!-- Optional YouTube Embed View -->
-        <iframe id="reel-iframe" class="hidden w-full h-full border-0 bg-black" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      <!-- YouTube Short Player -->
+      <div class="flex-1 relative overflow-hidden flex flex-col bg-black">
+        <iframe id="reel-iframe" class="w-full h-full border-0 bg-black" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
       </div>
 
-      <!-- Footer Mode Switcher & YouTube Link -->
+      <!-- Footer: Back to App + Open on YouTube -->
       <div class="px-3.5 py-2.5 bg-stone-900 border-t border-stone-800 flex items-center justify-between gap-2 text-[11px]">
-        <div class="inline-flex bg-stone-800 rounded-xl p-0.5 border border-stone-700">
-          <button type="button" id="reel-mode-yt-btn" onclick="setReelMode('youtube')" class="px-2.5 py-1 rounded-lg font-bold bg-[#E53935] text-white transition cursor-pointer">YouTube Short</button>
-          <button type="button" id="reel-mode-story-btn" onclick="setReelMode('story')" class="px-2.5 py-1 rounded-lg font-bold text-stone-300 hover:text-white transition cursor-pointer">36s Story Reel</button>
-        </div>
-        <a id="fallback-link" href="#" target="_blank" rel="noopener noreferrer" class="text-[#E53935] hover:underline font-bold flex items-center gap-1 shrink-0">
-          <span>Open Video</span>
+        <button type="button" onclick="closeReelModal()" class="px-3 py-1.5 rounded-xl font-bold bg-[#E53935] hover:bg-[#C62828] text-white transition cursor-pointer">
+          Done Watching
+        </button>
+        <a id="fallback-link" href="#" target="_blank" rel="noopener noreferrer" class="text-stone-300 hover:text-white hover:underline font-bold flex items-center gap-1 shrink-0">
+          <span>Open on YouTube</span>
           <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
         </a>
       </div>
@@ -1436,9 +1411,11 @@
           { name: "Butter / Oil", baseQty: 1, unit: "tbsp" }
         ],
         steps: [
-          "1. Mash boiled potato with salt, chili flakes, and chaat masala.",
-          "2. Shape into a round patty and pan-fry in butter until golden-crisp.",
-          "3. Toast buns with butter, layer with patty, cheese, and sliced tomato."
+          "1. Prep & Mise en Place: Wash, chop, and measure all listed ingredients before turning on the stove for smooth cooking (20 Mins total).",
+          "2. Base Prep: Mash boiled potato with salt, chili flakes, and chaat masala.",
+          "3. Cook & Build Flavor: Shape into a round patty and pan-fry in butter until golden-crisp. Keep the flame on medium so nothing scorches while textures develop.",
+          "4. Bring It Together: Toast buns with butter, layer with patty, cheese, and sliced tomato.",
+          "5. Rest, Garnish & Serve: Turn off the heat, let flavors settle for 1 minute, garnish fresh, and serve hot."
         ]
       },
       {
@@ -1466,9 +1443,11 @@
           { name: "Chili flakes & rock salt", baseQty: 1, unit: "pinch" }
         ],
         steps: [
-          "1. Toast sourdough slices on a tawa until golden brown.",
-          "2. Mash avocado with fresh lemon juice, salt, and black pepper.",
-          "3. Spread generously over warm toast and garnish with chili flakes."
+          "1. Prep & Mise en Place: Wash, chop, and measure all listed ingredients before turning on the stove for smooth cooking (10 Mins total).",
+          "2. Base Prep: Toast sourdough slices on a tawa until golden brown.",
+          "3. Cook & Build Flavor: Mash avocado with fresh lemon juice, salt, and black pepper. Keep the flame on medium so nothing scorches while textures develop.",
+          "4. Bring It Together: Spread generously over warm toast and garnish with chili flakes.",
+          "5. Rest, Garnish & Serve: Turn off the heat, let flavors settle for 1 minute, garnish fresh, and serve hot."
         ]
       },
       {
@@ -1496,9 +1475,11 @@
           { name: "Green mint chutney & butter", baseQty: 2, unit: "tbsp" }
         ],
         steps: [
-          "1. Spread butter and chutney on 3 toasted bread slices.",
-          "2. Layer first tier with cucumber and tomato; second tier with cheese.",
-          "3. Grill until cheese begins to melt and slice into triangles."
+          "1. Prep & Mise en Place: Wash, chop, and measure all listed ingredients before turning on the stove for smooth cooking (15 Mins total).",
+          "2. Base Prep: Spread butter and chutney on 3 toasted bread slices.",
+          "3. Cook & Build Flavor: Layer first tier with cucumber and tomato; second tier with cheese. Keep the flame on medium so nothing scorches while textures develop.",
+          "4. Bring It Together: Grill until cheese begins to melt and slice into triangles.",
+          "5. Rest, Garnish & Serve: Turn off the heat, let flavors settle for 1 minute, garnish fresh, and serve hot."
         ]
       },
       {
@@ -1526,9 +1507,11 @@
           { name: "Butter & flour", baseQty: 1.5, unit: "tbsp" }
         ],
         steps: [
-          "1. Boil macaroni in salted water until al dente.",
-          "2. Melt butter, whisk in flour and warm milk to create silky roux.",
-          "3. Stir in grated cheddar cheese until melted; fold in macaroni."
+          "1. Prep & Mise en Place: Wash, chop, and measure all listed ingredients before turning on the stove for smooth cooking (25 Mins total).",
+          "2. Base Prep: Boil macaroni in salted water until al dente.",
+          "3. Cook & Build Flavor: Melt butter, whisk in flour and warm milk to create silky roux. Keep the flame on medium so nothing scorches while textures develop.",
+          "4. Bring It Together: Stir in grated cheddar cheese until melted; fold in macaroni.",
+          "5. Rest, Garnish & Serve: Turn off the heat, let flavors settle for 1 minute, garnish fresh, and serve hot."
         ]
       },
       {
@@ -1556,9 +1539,11 @@
           { name: "Oil for pan-frying", baseQty: 2, unit: "tbsp" }
         ],
         steps: [
-          "1. Soak potato batons in cold water, pat dry, and fry until crisp.",
-          "2. Toss immediately in a bowl with hot peri-peri spice mix.",
-          "3. Drizzle generously with warm melted cheese dip."
+          "1. Prep & Measure: Wash, chop, and arrange all ingredients within arm's reach so assembly stays crisp and fast.",
+          "2. Base Prep: Soak potato batons in cold water, pat dry, and fry until crisp.",
+          "3. Cook & Build Flavor: Toss immediately in a bowl with hot peri-peri spice mix. Keep the flame on medium so nothing scorches while textures develop.",
+          "4. Bring It Together: Drizzle generously with warm melted cheese dip.",
+          "5. Rest, Garnish & Serve: Turn off the heat, let flavors settle for 1 minute, garnish fresh, and serve hot."
         ]
       },
       {
@@ -1586,9 +1571,11 @@
           { name: "Fresh cream", baseQty: 2, unit: "tbsp" }
         ],
         steps: [
-          "1. Pressure cook dal with salt and water until soft.",
-          "2. Sauté tomato puree in butter with kashmiri mirchi until oil separates.",
-          "3. Simmer dal on low heat for 25 mins; finish with cream and butter."
+          "1. Prep & Mise en Place: Wash, chop, and measure all listed ingredients before turning on the stove for smooth cooking (45 Mins total).",
+          "2. Base Prep: Pressure cook dal with salt and water until soft.",
+          "3. Cook & Build Flavor: Sauté tomato puree in butter with kashmiri mirchi until oil separates. Keep the flame on medium so nothing scorches while textures develop.",
+          "4. Bring It Together: Simmer dal on low heat for 25 mins; finish with cream and butter.",
+          "5. Rest, Garnish & Serve: Turn off the heat, let flavors settle for 1 minute, garnish fresh, and serve hot."
         ]
       },
       {
@@ -1616,9 +1603,11 @@
           { name: "Fresh malai/cream", baseQty: 2, unit: "tbsp" }
         ],
         steps: [
-          "1. Puree cooked tomatoes, cashews, and spices into smooth gravy.",
-          "2. Simmer in butter with kasuri methi for 10 minutes.",
-          "3. Add fresh soft paneer cubes and finish with a swirl of cream."
+          "1. Prep & Mise en Place: Wash, chop, and measure all listed ingredients before turning on the stove for smooth cooking (25 Mins total).",
+          "2. Base Prep: Puree cooked tomatoes, cashews, and spices into smooth gravy.",
+          "3. Cook & Build Flavor: Simmer in butter with kasuri methi for 10 minutes. Keep the flame on medium so nothing scorches while textures develop.",
+          "4. Bring It Together: Add fresh soft paneer cubes and finish with a swirl of cream.",
+          "5. Rest, Garnish & Serve: Turn off the heat, let flavors settle for 1 minute, garnish fresh, and serve hot."
         ]
       },
       {
@@ -1646,9 +1635,11 @@
           { name: "Fresh dahi (curd) & pickle", baseQty: 1, unit: "cup" }
         ],
         steps: [
-          "1. Stuff seasoned mashed potato into wheat dough ball.",
-          "2. Roll out gently and roast on hot tawa.",
-          "3. Smear with ghee until blistered and golden; serve with dahi."
+          "1. Prep & Mise en Place: Wash, chop, and measure all listed ingredients before turning on the stove for smooth cooking (20 Mins total).",
+          "2. Base Prep: Stuff seasoned mashed potato into wheat dough ball.",
+          "3. Cook & Build Flavor: Roll out gently and roast on hot tawa. Keep the flame on medium so nothing scorches while textures develop.",
+          "4. Bring It Together: Smear with ghee until blistered and golden; serve with dahi.",
+          "5. Rest, Garnish & Serve: Turn off the heat, let flavors settle for 1 minute, garnish fresh, and serve hot."
         ]
       },
       {
@@ -1676,9 +1667,11 @@
           { name: "Butter & heavy cream", baseQty: 2, unit: "tbsp" }
         ],
         steps: [
-          "1. Marinate chicken in yogurt and spices; pan-sear until charred.",
-          "2. Simmer tomato gravy with butter, garam masala, and kasuri methi.",
-          "3. Drop in chicken pieces and simmer for 10 minutes until succulent."
+          "1. Prep & Mise en Place: Wash, chop, and measure all listed ingredients before turning on the stove for smooth cooking (35 Mins total).",
+          "2. Base Prep: Marinate chicken in yogurt and spices; pan-sear until charred.",
+          "3. Cook & Build Flavor: Simmer tomato gravy with butter, garam masala, and kasuri methi. Keep the flame on medium so nothing scorches while textures develop.",
+          "4. Bring It Together: Drop in chicken pieces and simmer for 10 minutes until succulent.",
+          "5. Rest, Garnish & Serve: Turn off the heat, let flavors settle for 1 minute, garnish fresh, and serve hot."
         ]
       },
       {
@@ -1706,9 +1699,11 @@
           { name: "Ghee & green chilies", baseQty: 1, unit: "tbsp" }
         ],
         steps: [
-          "1. Sauté onions, ginger, and garlic in ghee; add tomato puree.",
-          "2. Add boiled rajma and simmer gently, mashing a few beans for gravy.",
-          "3. Serve steaming hot over fragrant basmati rice with sliced onions."
+          "1. Prep & Mise en Place: Wash, chop, and measure all listed ingredients before turning on the stove for smooth cooking (30 Mins total).",
+          "2. Base Prep: Sauté onions, ginger, and garlic in ghee; add tomato puree.",
+          "3. Cook & Build Flavor: Add boiled rajma and simmer gently, mashing a few beans for gravy. Keep the flame on medium so nothing scorches while textures develop.",
+          "4. Bring It Together: Serve steaming hot over fragrant basmati rice with sliced onions.",
+          "5. Rest, Garnish & Serve: Turn off the heat, let flavors settle for 1 minute, garnish fresh, and serve hot."
         ]
       },
       {
@@ -1736,9 +1731,11 @@
           { name: "Coconut Chutney", baseQty: 0.5, unit: "cup" }
         ],
         steps: [
-          "1. Spread ladle of batter in concentric circles on hot cast iron tawa.",
-          "2. Drizzle golden ghee generously around edges; dust with idli podi.",
-          "3. Roast until copper-brown and roll into a crispy cone."
+          "1. Prep & Mise en Place: Wash, chop, and measure all listed ingredients before turning on the stove for smooth cooking (15 Mins total).",
+          "2. Base Prep: Spread ladle of batter in concentric circles on hot cast iron tawa.",
+          "3. Cook & Build Flavor: Drizzle golden ghee generously around edges; dust with idli podi. Keep the flame on medium so nothing scorches while textures develop.",
+          "4. Bring It Together: Roast until copper-brown and roll into a crispy cone.",
+          "5. Rest, Garnish & Serve: Turn off the heat, let flavors settle for 1 minute, garnish fresh, and serve hot."
         ]
       },
       {
@@ -1766,9 +1763,11 @@
           { name: "Curry leaf & mustard tadka", baseQty: 1, unit: "tsp" }
         ],
         steps: [
-          "1. Steam batter in idli molds for 10 minutes until fluffy.",
-          "2. Heat piping hot lentil sambar loaded with drumsticks and shallots.",
-          "3. Dip warm idlis in a bowl of sambar and top with coconut chutney."
+          "1. Prep & Mise en Place: Wash, chop, and measure all listed ingredients before turning on the stove for smooth cooking (15 Mins total).",
+          "2. Base Prep: Steam batter in idli molds for 10 minutes until fluffy.",
+          "3. Cook & Build Flavor: Heat piping hot lentil sambar loaded with drumsticks and shallots. Keep the flame on medium so nothing scorches while textures develop.",
+          "4. Bring It Together: Dip warm idlis in a bowl of sambar and top with coconut chutney.",
+          "5. Rest, Garnish & Serve: Turn off the heat, let flavors settle for 1 minute, garnish fresh, and serve hot."
         ]
       },
       {
@@ -1796,9 +1795,11 @@
           { name: "Pomegranate seeds / grapes", baseQty: 2, unit: "tbsp" }
         ],
         steps: [
-          "1. Mash warm rice with curd, milk, and salt until creamy.",
-          "2. Pop mustard seeds, urad dal, ginger, and curry leaves in hot oil.",
-          "3. Pour crackling tadka over rice and garnish with pomegranate."
+          "1. Prep & Mise en Place: Wash, chop, and measure all listed ingredients before turning on the stove for smooth cooking (10 Mins total).",
+          "2. Base Prep: Mash warm rice with curd, milk, and salt until creamy.",
+          "3. Cook & Build Flavor: Pop mustard seeds, urad dal, ginger, and curry leaves in hot oil. Keep the flame on medium so nothing scorches while textures develop.",
+          "4. Bring It Together: Pour crackling tadka over rice and garnish with pomegranate.",
+          "5. Rest, Garnish & Serve: Turn off the heat, let flavors settle for 1 minute, garnish fresh, and serve hot."
         ]
       },
       {
@@ -1826,9 +1827,11 @@
           { name: "Coconut oil", baseQty: 1.5, unit: "tbsp" }
         ],
         steps: [
-          "1. Roast whole peppercorns, coriander, fennel, and coconut.",
-          "2. Sauté shallots in coconut oil; sear chicken with spice paste.",
-          "3. Simmer until chicken is tender and dark peppery gravy coats pieces."
+          "1. Prep & Mise en Place: Wash, chop, and measure all listed ingredients before turning on the stove for smooth cooking (30 Mins total).",
+          "2. Base Prep: Roast whole peppercorns, coriander, fennel, and coconut.",
+          "3. Cook & Build Flavor: Sauté shallots in coconut oil; sear chicken with spice paste. Keep the flame on medium so nothing scorches while textures develop.",
+          "4. Bring It Together: Simmer until chicken is tender and dark peppery gravy coats pieces.",
+          "5. Rest, Garnish & Serve: Turn off the heat, let flavors settle for 1 minute, garnish fresh, and serve hot."
         ]
       },
       {
@@ -1856,9 +1859,11 @@
           { name: "Ghee", baseQty: 1, unit: "tbsp" }
         ],
         steps: [
-          "1. Fry cashews, mustard seeds, chana dal, and curry leaves in ghee.",
-          "2. Sauté chopped onions; pour water and bring to rolling boil.",
-          "3. Slowly stream in roasted rava while stirring continuously until fluffy."
+          "1. Prep & Mise en Place: Wash, chop, and measure all listed ingredients before turning on the stove for smooth cooking (15 Mins total).",
+          "2. Base Prep: Fry cashews, mustard seeds, chana dal, and curry leaves in ghee.",
+          "3. Cook & Build Flavor: Sauté chopped onions; pour water and bring to rolling boil. Keep the flame on medium so nothing scorches while textures develop.",
+          "4. Bring It Together: Slowly stream in roasted rava while stirring continuously until fluffy.",
+          "5. Rest, Garnish & Serve: Turn off the heat, let flavors settle for 1 minute, garnish fresh, and serve hot."
         ]
       },
       {
@@ -1886,9 +1891,11 @@
           { name: "Fresh Pav buns", baseQty: 4, unit: "pcs" }
         ],
         steps: [
-          "1. Mash boiled potatoes, peas, and cauliflower on a wide tawa.",
-          "2. Cook with butter, tomatoes, and pav bhaji masala until deep red.",
-          "3. Toast pav buns in pool of butter and coriander; serve with lime."
+          "1. Prep & Measure: Wash, chop, and arrange all ingredients within arm's reach so assembly stays crisp and fast.",
+          "2. Base Prep: Mash boiled potatoes, peas, and cauliflower on a wide tawa.",
+          "3. Cook & Build Flavor: Cook with butter, tomatoes, and pav bhaji masala until deep red. Keep the flame on medium so nothing scorches while textures develop.",
+          "4. Bring It Together: Toast pav buns in pool of butter and coriander; serve with lime.",
+          "5. Rest, Garnish & Serve: Turn off the heat, let flavors settle for 1 minute, garnish fresh, and serve hot."
         ]
       },
       {
@@ -1916,9 +1923,11 @@
           { name: "Green mint coriander chutney", baseQty: 1.5, unit: "tbsp" }
         ],
         steps: [
-          "1. Crisp flaky paratha on tawa with a light brush of butter.",
-          "2. Line center with smoky paneer tikka and sliced pickled onions.",
-          "3. Drizzle mint chutney, sprinkle chaat masala, and roll tightly in paper."
+          "1. Prep & Measure: Wash, chop, and arrange all ingredients within arm's reach so assembly stays crisp and fast.",
+          "2. Base Prep: Crisp flaky paratha on tawa with a light brush of butter.",
+          "3. Cook & Build Flavor: Line center with smoky paneer tikka and sliced pickled onions. Keep the flame on medium so nothing scorches while textures develop.",
+          "4. Bring It Together: Drizzle mint chutney, sprinkle chaat masala, and roll tightly in paper.",
+          "5. Rest, Garnish & Serve: Turn off the heat, let flavors settle for 1 minute, garnish fresh, and serve hot."
         ]
       },
       {
@@ -1946,9 +1955,11 @@
           { name: "Mashed potato and ragda filling", baseQty: 1, unit: "cup" }
         ],
         steps: [
-          "1. Crack hole in top of crisp puri with thumb.",
-          "2. Stuff with spiced potato ragda and a drop of sweet tamarind chutney.",
-          "3. Fill to the brim with icy tangy mint water and eat in one bite!"
+          "1. Prep & Measure: Wash, chop, and arrange all ingredients within arm's reach so assembly stays crisp and fast.",
+          "2. Base Prep: Crack hole in top of crisp puri with thumb.",
+          "3. Cook & Build Flavor: Stuff with spiced potato ragda and a drop of sweet tamarind chutney. Keep the flame on medium so nothing scorches while textures develop.",
+          "4. Bring It Together: Fill to the brim with icy tangy mint water and eat in one bite!",
+          "5. Rest, Garnish & Serve: Turn off the heat, let flavors settle for 1 minute, garnish fresh, and serve hot."
         ]
       },
       {
@@ -1976,9 +1987,11 @@
           { name: "Fried green chilies", baseQty: 2, unit: "pcs" }
         ],
         steps: [
-          "1. Dip seasoned potato balls into spiced besan batter; fry golden.",
-          "2. Slit pav buns; coat with dry garlic chutney and sweet chutney.",
-          "3. Press hot potato vada inside bun and serve with salted fried chili."
+          "1. Prep & Measure: Wash, chop, and arrange all ingredients within arm's reach so assembly stays crisp and fast.",
+          "2. Base Prep: Dip seasoned potato balls into spiced besan batter; fry golden.",
+          "3. Cook & Build Flavor: Slit pav buns; coat with dry garlic chutney and sweet chutney. Keep the flame on medium so nothing scorches while textures develop.",
+          "4. Bring It Together: Press hot potato vada inside bun and serve with salted fried chili.",
+          "5. Rest, Garnish & Serve: Turn off the heat, let flavors settle for 1 minute, garnish fresh, and serve hot."
         ]
       },
       {
@@ -2006,9 +2019,11 @@
           { name: "Tamarind & mint chutneys with sev", baseQty: 2, unit: "tbsp" }
         ],
         steps: [
-          "1. Lightly crush hot samosa in a shallow serving bowl.",
-          "2. Ladle warm spiced chole curry directly over samosa.",
-          "3. Drizzle sweet curd, chutneys, and top with nylon sev and pomegranate."
+          "1. Prep & Measure: Wash, chop, and arrange all ingredients within arm's reach so assembly stays crisp and fast.",
+          "2. Base Prep: Lightly crush hot samosa in a shallow serving bowl.",
+          "3. Cook & Build Flavor: Ladle warm spiced chole curry directly over samosa. Keep the flame on medium so nothing scorches while textures develop.",
+          "4. Bring It Together: Drizzle sweet curd, chutneys, and top with nylon sev and pomegranate.",
+          "5. Rest, Garnish & Serve: Turn off the heat, let flavors settle for 1 minute, garnish fresh, and serve hot."
         ]
       },
       {
@@ -2036,9 +2051,11 @@
           { name: "Steaming water", baseQty: 2, unit: "cups" }
         ],
         steps: [
-          "1. Place spoonful of seasoned vegetable filling in center of wrapper.",
-          "2. Pleat edges tightly to seal dumpling into half-moon pouch.",
-          "3. Steam in bamboo or metal steamer for 10 minutes until translucent."
+          "1. Prep & Measure: Wash, chop, and arrange all ingredients within arm's reach so assembly stays crisp and fast.",
+          "2. Base Prep: Place spoonful of seasoned vegetable filling in center of wrapper.",
+          "3. Cook & Build Flavor: Pleat edges tightly to seal dumpling into half-moon pouch. Keep the flame on medium so nothing scorches while textures develop.",
+          "4. Bring It Together: Steam in bamboo or metal steamer for 10 minutes until translucent.",
+          "5. Rest, Garnish & Serve: Turn off the heat, let flavors settle for 1 minute, garnish fresh, and serve hot."
         ]
       },
       {
@@ -2067,9 +2084,11 @@
           { name: "Grated Parmesan", baseQty: 30, unit: "g" }
         ],
         steps: [
-          "1. Boil pasta in salted water until 1 minute before al dente.",
-          "2. Sauté garlic and mushrooms in olive oil until golden brown.",
-          "3. Stir in cream and truffle paste; toss in pasta with reserved starchy water."
+          "1. Prep & Mise en Place: Wash, chop, and measure all listed ingredients before turning on the stove for smooth cooking (25 Mins total).",
+          "2. Base Prep: Boil pasta in salted water until 1 minute before al dente.",
+          "3. Cook & Build Flavor: Sauté garlic and mushrooms in olive oil until golden brown. Keep the flame on medium so nothing scorches while textures develop.",
+          "4. Bring It Together: Stir in cream and truffle paste; toss in pasta with reserved starchy water.",
+          "5. Rest, Garnish & Serve: Turn off the heat, let flavors settle for 1 minute, garnish fresh, and serve hot."
         ]
       },
       {
@@ -2097,9 +2116,11 @@
           { name: "Fresh Basil leaves & olive oil", baseQty: 6, unit: "leaves" }
         ],
         steps: [
-          "1. Spread tomato sauce evenly leaving crust borders.",
-          "2. Tear chunks of fresh mozzarella across pizza surface.",
-          "3. Bake on hot pizza stone or tawa; top with fresh torn basil and olive oil."
+          "1. Prep & Mise en Place: Wash, chop, and measure all listed ingredients before turning on the stove for smooth cooking (20 Mins total).",
+          "2. Base Prep: Spread tomato sauce evenly leaving crust borders.",
+          "3. Cook & Build Flavor: Tear chunks of fresh mozzarella across pizza surface. Keep the flame on medium so nothing scorches while textures develop.",
+          "4. Bring It Together: Bake on hot pizza stone or tawa; top with fresh torn basil and olive oil.",
+          "5. Rest, Garnish & Serve: Turn off the heat, let flavors settle for 1 minute, garnish fresh, and serve hot."
         ]
       },
       {
@@ -2127,9 +2148,11 @@
           { name: "Parmigiano-Reggiano", baseQty: 40, unit: "g" }
         ],
         steps: [
-          "1. Cook penne until tender; reserve cooking liquid.",
-          "2. Sauté garlic gently in butter; pour in cream and simmer 3 mins.",
-          "3. Melt in parmesan cheese and toss with pasta until silky."
+          "1. Prep & Mise en Place: Wash, chop, and measure all listed ingredients before turning on the stove for smooth cooking (20 Mins total).",
+          "2. Base Prep: Cook penne until tender; reserve cooking liquid.",
+          "3. Cook & Build Flavor: Sauté garlic gently in butter; pour in cream and simmer 3 mins. Keep the flame on medium so nothing scorches while textures develop.",
+          "4. Bring It Together: Melt in parmesan cheese and toss with pasta until silky.",
+          "5. Rest, Garnish & Serve: Turn off the heat, let flavors settle for 1 minute, garnish fresh, and serve hot."
         ]
       },
       {
@@ -2157,9 +2180,11 @@
           { name: "Olive oil", baseQty: 1, unit: "tbsp" }
         ],
         steps: [
-          "1. Pan-fry potato gnocchi in olive oil until crispy and golden on outside.",
-          "2. Blister cherry tomatoes in same pan.",
-          "3. Turn off heat and toss vigorously with basil pesto so herbs stay vibrant."
+          "1. Prep & Mise en Place: Wash, chop, and measure all listed ingredients before turning on the stove for smooth cooking (15 Mins total).",
+          "2. Base Prep: Pan-fry potato gnocchi in olive oil until crispy and golden on outside.",
+          "3. Cook & Build Flavor: Blister cherry tomatoes in same pan. Keep the flame on medium so nothing scorches while textures develop.",
+          "4. Bring It Together: Turn off heat and toss vigorously with basil pesto so herbs stay vibrant.",
+          "5. Rest, Garnish & Serve: Turn off the heat, let flavors settle for 1 minute, garnish fresh, and serve hot."
         ]
       },
       {
@@ -2187,9 +2212,11 @@
           { name: "Balsamic glaze", baseQty: 1, unit: "tsp" }
         ],
         steps: [
-          "1. Toast bread slices on grill; rub cut surface of raw garlic over hot bread.",
-          "2. Toss diced tomatoes with olive oil, basil, salt, and pepper.",
-          "3. Spoon tomato mix over bread and drizzle with sweet balsamic glaze."
+          "1. Prep & Measure: Wash, chop, and arrange all ingredients within arm's reach so assembly stays crisp and fast.",
+          "2. Base Prep: Toast bread slices on grill; rub cut surface of raw garlic over hot bread.",
+          "3. Cook & Build Flavor: Toss diced tomatoes with olive oil, basil, salt, and pepper. Keep the flame on medium so nothing scorches while textures develop.",
+          "4. Bring It Together: Spoon tomato mix over bread and drizzle with sweet balsamic glaze.",
+          "5. Rest, Garnish & Serve: Turn off the heat, let flavors settle for 1 minute, garnish fresh, and serve hot."
         ]
       },
       {
@@ -2217,9 +2244,11 @@
           { name: "Spring onions", baseQty: 2, unit: "tbsp" }
         ],
         steps: [
-          "1. Boil noodles for 3 minutes, rinse with cold water.",
-          "2. Place raw garlic, chili flakes, and scallions in bowl; pour smoking hot oil.",
-          "3. Add soy sauce, toss with noodles until glistening and spicy."
+          "1. Prep & Mise en Place: Wash, chop, and measure all listed ingredients before turning on the stove for smooth cooking (12 Mins total).",
+          "2. Base Prep: Boil noodles for 3 minutes, rinse with cold water.",
+          "3. Cook & Build Flavor: Place raw garlic, chili flakes, and scallions in bowl; pour smoking hot oil. Keep the flame on medium so nothing scorches while textures develop.",
+          "4. Bring It Together: Add soy sauce, toss with noodles until glistening and spicy.",
+          "5. Rest, Garnish & Serve: Turn off the heat, let flavors settle for 1 minute, garnish fresh, and serve hot."
         ]
       },
       {
@@ -2247,9 +2276,11 @@
           { name: "White pepper powder & oil", baseQty: 1, unit: "tbsp" }
         ],
         steps: [
-          "1. Heat wok on high heat; flash-fry garlic and vegetables for 2 minutes.",
-          "2. Add cold rice, smashing clumps with back of spatula.",
-          "3. Drizzle soy sauce along edges of wok; toss vigorously with white pepper."
+          "1. Prep & Mise en Place: Wash, chop, and measure all listed ingredients before turning on the stove for smooth cooking (15 Mins total).",
+          "2. Base Prep: Heat wok on high heat; flash-fry garlic and vegetables for 2 minutes.",
+          "3. Cook & Build Flavor: Add cold rice, smashing clumps with back of spatula. Keep the flame on medium so nothing scorches while textures develop.",
+          "4. Bring It Together: Drizzle soy sauce along edges of wok; toss vigorously with white pepper.",
+          "5. Rest, Garnish & Serve: Turn off the heat, let flavors settle for 1 minute, garnish fresh, and serve hot."
         ]
       },
       {
@@ -2277,9 +2308,11 @@
           { name: "Vegetable broth", baseQty: 1, unit: "cup" }
         ],
         steps: [
-          "1. Sauté aromatics in oil; pour broth, soy sauce, and chili paste.",
-          "2. Thicken with cornstarch slurry until glossy and bubbling.",
-          "3. Drop in crispy vegetable balls right before serving to keep crunch."
+          "1. Prep & Mise en Place: Wash, chop, and measure all listed ingredients before turning on the stove for smooth cooking (25 Mins total).",
+          "2. Base Prep: Sauté aromatics in oil; pour broth, soy sauce, and chili paste.",
+          "3. Cook & Build Flavor: Thicken with cornstarch slurry until glossy and bubbling. Keep the flame on medium so nothing scorches while textures develop.",
+          "4. Bring It Together: Drop in crispy vegetable balls right before serving to keep crunch.",
+          "5. Rest, Garnish & Serve: Turn off the heat, let flavors settle for 1 minute, garnish fresh, and serve hot."
         ]
       },
       {
@@ -2307,9 +2340,11 @@
           { name: "Ginger soy dipping sauce", baseQty: 2, unit: "tbsp" }
         ],
         steps: [
-          "1. Fill delicate skins with seasoned edamame and water chestnuts.",
-          "2. Pinch into pleats to shape into flower basket dumplings.",
-          "3. Steam in bamboo basket for 6 minutes until glass-like and juicy."
+          "1. Prep & Measure: Wash, chop, and arrange all ingredients within arm's reach so assembly stays crisp and fast.",
+          "2. Base Prep: Fill delicate skins with seasoned edamame and water chestnuts.",
+          "3. Cook & Build Flavor: Pinch into pleats to shape into flower basket dumplings. Keep the flame on medium so nothing scorches while textures develop.",
+          "4. Bring It Together: Steam in bamboo basket for 6 minutes until glass-like and juicy.",
+          "5. Rest, Garnish & Serve: Turn off the heat, let flavors settle for 1 minute, garnish fresh, and serve hot."
         ]
       },
       {
@@ -2339,9 +2374,11 @@
           { name: "Ghee, Jeera & Haldi", baseQty: 1.5, unit: "tbsp" }
         ],
         steps: [
-          "1. Heat ghee in a pressure cooker and crackle jeera with minced garlic and onion.",
-          "2. Add chopped tomato, potato, haldi, salt, and washed rice-dal mix.",
-          "3. Pour 3.5 cups water and pressure cook for 3 whistles until creamy."
+          "1. Prep & Mise en Place: Wash, chop, and measure all listed ingredients before turning on the stove for smooth cooking (20 Mins total).",
+          "2. Base Prep: Heat ghee in a pressure cooker and crackle jeera with minced garlic and onion.",
+          "3. Cook & Build Flavor: Add chopped tomato, potato, haldi, salt, and washed rice-dal mix. Keep the flame on medium so nothing scorches while textures develop.",
+          "4. Bring It Together: Pour 3.5 cups water and pressure cook for 3 whistles until creamy.",
+          "5. Rest, Garnish & Serve: Turn off the heat, let flavors settle for 1 minute, garnish fresh, and serve hot."
         ]
       },
       {
@@ -2371,9 +2408,11 @@
           { name: "Oil or Ghee for tawa", baseQty: 1, unit: "tbsp" }
         ],
         steps: [
-          "1. Blend soaked moong dal with ginger, green chili, and salt into a smooth batter.",
-          "2. Spread thin on a hot greased tawa like a dosa and top with chopped onion.",
-          "3. Drizzle oil around edges and roast crisp on both sides."
+          "1. Prep & Mise en Place: Wash, chop, and measure all listed ingredients before turning on the stove for smooth cooking (15 Mins total).",
+          "2. Base Prep: Blend soaked moong dal with ginger, green chili, and salt into a smooth batter.",
+          "3. Cook & Build Flavor: Spread thin on a hot greased tawa like a dosa and top with chopped onion. Keep the flame on medium so nothing scorches while textures develop.",
+          "4. Bring It Together: Drizzle oil around edges and roast crisp on both sides.",
+          "5. Rest, Garnish & Serve: Turn off the heat, let flavors settle for 1 minute, garnish fresh, and serve hot."
         ]
       },
       {
@@ -2403,9 +2442,11 @@
           { name: "Black Salt & Coriander", baseQty: 0.5, unit: "tsp" }
         ],
         steps: [
-          "1. Whisk curd smoothly until lump-free, then blend in chilled water.",
-          "2. Stir in roasted jeera powder, black salt, and finely chopped coriander.",
-          "3. Serve chilled immediately after meals for light digestion."
+          "1. Prep & Measure: Wash, chop, and arrange all ingredients within arm's reach so assembly stays crisp and fast.",
+          "2. Base Prep: Whisk curd smoothly until lump-free, then blend in chilled water.",
+          "3. Cook & Build Flavor: Stir in roasted jeera powder, black salt, and finely chopped coriander. Keep the flame on medium so nothing scorches while textures develop.",
+          "4. Bring It Together: Serve chilled immediately after meals for light digestion.",
+          "5. Taste & Serve: Stir well, check sweetness or spice balance, and serve immediately at the right temperature."
         ]
       },
       {
@@ -2435,9 +2476,11 @@
           { name: "Jaggery or Sugar", baseQty: 1, unit: "tsp" }
         ],
         steps: [
-          "1. Simmer milk with haldi, crushed black pepper, and grated ginger for 4 minutes.",
-          "2. Turn off heat and stir in jaggery or sugar until dissolved.",
-          "3. Strain into a warm mug and sip soothingly."
+          "1. Prep & Measure: Wash, chop, and arrange all ingredients within arm's reach so assembly stays crisp and fast.",
+          "2. Base Prep: Simmer milk with haldi, crushed black pepper, and grated ginger for 4 minutes.",
+          "3. Cook & Build Flavor: Turn off heat and stir in jaggery or sugar until dissolved. Keep the flame on medium so nothing scorches while textures develop.",
+          "4. Bring It Together: Strain into a warm mug and sip soothingly.",
+          "5. Taste & Serve: Stir well, check sweetness or spice balance, and serve immediately at the right temperature."
         ]
       },
       {
@@ -2467,9 +2510,11 @@
           { name: "Ghee or Olive Oil", baseQty: 1, unit: "tsp" }
         ],
         steps: [
-          "1. Saute onion, garlic, and ginger in a teaspoon of ghee for 2 minutes.",
-          "2. Add lauki cubes and 2 cups water; pressure cook for 2 whistles.",
-          "3. Blend silky smooth and season with rock salt and black pepper."
+          "1. Prep & Mise en Place: Wash, chop, and measure all listed ingredients before turning on the stove for smooth cooking (20 Mins total).",
+          "2. Base Prep: Saute onion, garlic, and ginger in a teaspoon of ghee for 2 minutes.",
+          "3. Cook & Build Flavor: Add lauki cubes and 2 cups water; pressure cook for 2 whistles. Keep the flame on medium so nothing scorches while textures develop.",
+          "4. Bring It Together: Blend silky smooth and season with rock salt and black pepper.",
+          "5. Rest, Garnish & Serve: Turn off the heat, let flavors settle for 1 minute, garnish fresh, and serve hot."
         ]
       },
       {
@@ -2499,9 +2544,11 @@
           { name: "Lemon Dressing & Roasted Cumin", baseQty: 1, unit: "tbsp" }
         ],
         steps: [
-          "1. Pan-toss boiled chickpeas with cumin powder, chili flakes, and salt.",
-          "2. Layer warm quinoa with crisp cucumber, tomato, and roasted chickpeas.",
-          "3. Drizzle with lemon-olive oil dressing and toss fresh."
+          "1. Prep & Mise en Place: Wash, chop, and measure all listed ingredients before turning on the stove for smooth cooking (20 Mins total).",
+          "2. Base Prep: Pan-toss boiled chickpeas with cumin powder, chili flakes, and salt.",
+          "3. Cook & Build Flavor: Layer warm quinoa with crisp cucumber, tomato, and roasted chickpeas. Keep the flame on medium so nothing scorches while textures develop.",
+          "4. Bring It Together: Drizzle with lemon-olive oil dressing and toss fresh.",
+          "5. Rest, Garnish & Serve: Turn off the heat, let flavors settle for 1 minute, garnish fresh, and serve hot."
         ]
       },
       {
@@ -2531,9 +2578,11 @@
           { name: "Butter & Black Pepper", baseQty: 1, unit: "tsp" }
         ],
         steps: [
-          "1. Saute garlic and onion in butter, add washed palak, and wilt for 2 minutes.",
-          "2. Blend smooth with 1 cup water and return to pan with milk.",
-          "3. Simmer 2 minutes with nutmeg, salt, and cracked pepper."
+          "1. Prep & Mise en Place: Wash, chop, and measure all listed ingredients before turning on the stove for smooth cooking (15 Mins total).",
+          "2. Base Prep: Saute garlic and onion in butter, add washed palak, and wilt for 2 minutes.",
+          "3. Cook & Build Flavor: Blend smooth with 1 cup water and return to pan with milk. Keep the flame on medium so nothing scorches while textures develop.",
+          "4. Bring It Together: Simmer 2 minutes with nutmeg, salt, and cracked pepper.",
+          "5. Rest, Garnish & Serve: Turn off the heat, let flavors settle for 1 minute, garnish fresh, and serve hot."
         ]
       },
       {
@@ -2563,9 +2612,11 @@
           { name: "Chilled Water or Coconut Water", baseQty: 1, unit: "cup" }
         ],
         steps: [
-          "1. Core apple and add to blender with spinach, banana, and ginger.",
-          "2. Pour chilled water and squeeze in fresh lemon juice.",
-          "3. Blend on high for 45 seconds until vibrant green and velvety."
+          "1. Prep & Mise en Place: Wash, chop, and measure all listed ingredients before turning on the stove for smooth cooking (5 Mins total).",
+          "2. Base Prep: Core apple and add to blender with spinach, banana, and ginger.",
+          "3. Cook & Build Flavor: Pour chilled water and squeeze in fresh lemon juice. Keep the flame on medium so nothing scorches while textures develop.",
+          "4. Bring It Together: Blend on high for 45 seconds until vibrant green and velvety.",
+          "5. Rest, Garnish & Serve: Turn off the heat, let flavors settle for 1 minute, garnish fresh, and serve hot."
         ]
       },
       {
@@ -2595,9 +2646,11 @@
           { name: "Cardamom Powder", baseQty: 0.25, unit: "tsp" }
         ],
         steps: [
-          "1. Pulse pitted dates in a mixer until sticky and pliable.",
-          "2. Fold in chopped roasted nuts, cardamom, and warm ghee.",
-          "3. Roll into bite-sized energy ladoos with greased palms."
+          "1. Prep & Measure: Wash, chop, and arrange all ingredients within arm's reach so assembly stays crisp and fast.",
+          "2. Base Prep: Pulse pitted dates in a mixer until sticky and pliable.",
+          "3. Cook & Build Flavor: Fold in chopped roasted nuts, cardamom, and warm ghee. Keep the flame on medium so nothing scorches while textures develop.",
+          "4. Bring It Together: Roll into bite-sized energy ladoos with greased palms.",
+          "5. Rest, Garnish & Serve: Turn off the heat, let flavors settle for 1 minute, garnish fresh, and serve hot."
         ]
       },
       {
@@ -2627,9 +2680,11 @@
           { name: "Ghee or Butter", baseQty: 1, unit: "tsp" }
         ],
         steps: [
-          "1. Mash ripe banana smoothly with fork and whisk in oats/atta and milk.",
-          "2. Pour small rounds onto a lightly greased warm tawa.",
-          "3. Flip once bubbles appear and cook until golden."
+          "1. Prep & Mise en Place: Wash, chop, and measure all listed ingredients before turning on the stove for smooth cooking (10 Mins total).",
+          "2. Base Prep: Mash ripe banana smoothly with fork and whisk in oats/atta and milk.",
+          "3. Cook & Build Flavor: Pour small rounds onto a lightly greased warm tawa. Keep the flame on medium so nothing scorches while textures develop.",
+          "4. Bring It Together: Flip once bubbles appear and cook until golden.",
+          "5. Rest, Garnish & Serve: Turn off the heat, let flavors settle for 1 minute, garnish fresh, and serve hot."
         ]
       },
       {
@@ -2659,9 +2714,11 @@
           { name: "Oil or Ghee", baseQty: 1.5, unit: "tbsp" }
         ],
         steps: [
-          "1. Heat oil in a kadhai and splutter generous cumin seeds until aromatic.",
-          "2. Toss in cubed boiled potatoes with haldi, chili powder, and salt.",
-          "3. Roast on medium heat until edges crisp up; finish with lemon & coriander."
+          "1. Prep & Mise en Place: Wash, chop, and measure all listed ingredients before turning on the stove for smooth cooking (15 Mins total).",
+          "2. Base Prep: Heat oil in a kadhai and splutter generous cumin seeds until aromatic.",
+          "3. Cook & Build Flavor: Toss in cubed boiled potatoes with haldi, chili powder, and salt. Keep the flame on medium so nothing scorches while textures develop.",
+          "4. Bring It Together: Roast on medium heat until edges crisp up; finish with lemon & coriander.",
+          "5. Rest, Garnish & Serve: Turn off the heat, let flavors settle for 1 minute, garnish fresh, and serve hot."
         ]
       },
       {
@@ -2691,9 +2748,11 @@
           { name: "Ghee & Haldi", baseQty: 1.5, unit: "tbsp" }
         ],
         steps: [
-          "1. Pressure cook washed toor dal with haldi, salt, and water for 3 whistles.",
-          "2. Prepare tadka in ghee with jeera, chopped garlic, onion, and tomato.",
-          "3. Pour sizzling tadka over simmered dal and serve hot with rice or roti."
+          "1. Prep & Mise en Place: Wash, chop, and measure all listed ingredients before turning on the stove for smooth cooking (25 Mins total).",
+          "2. Base Prep: Pressure cook washed toor dal with haldi, salt, and water for 3 whistles.",
+          "3. Cook & Build Flavor: Prepare tadka in ghee with jeera, chopped garlic, onion, and tomato. Keep the flame on medium so nothing scorches while textures develop.",
+          "4. Bring It Together: Pour sizzling tadka over simmered dal and serve hot with rice or roti.",
+          "5. Rest, Garnish & Serve: Turn off the heat, let flavors settle for 1 minute, garnish fresh, and serve hot."
         ]
       },
       {
@@ -2723,9 +2782,11 @@
           { name: "Cardamom & Ice", baseQty: 1, unit: "pinch" }
         ],
         steps: [
-          "1. Blend ripe mango cubes with thick curd, sugar, and cardamom.",
-          "2. Add 3-4 ice cubes and blend until frothy and velvety.",
-          "3. Pour into a tall glass and top with chopped pistachios."
+          "1. Prep & Measure: Wash, chop, and arrange all ingredients within arm's reach so assembly stays crisp and fast.",
+          "2. Base Prep: Blend ripe mango cubes with thick curd, sugar, and cardamom.",
+          "3. Cook & Build Flavor: Add 3-4 ice cubes and blend until frothy and velvety. Keep the flame on medium so nothing scorches while textures develop.",
+          "4. Bring It Together: Pour into a tall glass and top with chopped pistachios.",
+          "5. Taste & Serve: Stir well, check sweetness or spice balance, and serve immediately at the right temperature."
         ]
       },
       {
@@ -2755,9 +2816,11 @@
           { name: "Cardamom & Cashews", baseQty: 1, unit: "tbsp" }
         ],
         steps: [
-          "1. Saute grated carrots in ghee for 5 minutes until fragrant.",
-          "2. Pour milk and simmer until completely absorbed and rich.",
-          "3. Fold in sugar, cardamom, and ghee-roasted cashews."
+          "1. Prep & Measure: Wash, chop, and arrange all ingredients within arm's reach so assembly stays crisp and fast.",
+          "2. Base Prep: Saute grated carrots in ghee for 5 minutes until fragrant.",
+          "3. Cook & Build Flavor: Pour milk and simmer until completely absorbed and rich. Keep the flame on medium so nothing scorches while textures develop.",
+          "4. Bring It Together: Fold in sugar, cardamom, and ghee-roasted cashews.",
+          "5. Rest, Garnish & Serve: Turn off the heat, let flavors settle for 1 minute, garnish fresh, and serve hot."
         ]
       },
       {
@@ -2787,9 +2850,11 @@
           { name: "Ghee, Jeera & Black Pepper", baseQty: 1, unit: "tsp" }
         ],
         steps: [
-          "1. Saute jeera, garlic, onion, and coriander stems in ghee.",
-          "2. Add tomatoes and 2 cups water; simmer 10 minutes then blend and strain.",
-          "3. Reheat with salt, crushed pepper, and a pinch of sugar."
+          "1. Prep & Mise en Place: Wash, chop, and measure all listed ingredients before turning on the stove for smooth cooking (15 Mins total).",
+          "2. Base Prep: Saute jeera, garlic, onion, and coriander stems in ghee.",
+          "3. Cook & Build Flavor: Add tomatoes and 2 cups water; simmer 10 minutes then blend and strain. Keep the flame on medium so nothing scorches while textures develop.",
+          "4. Bring It Together: Reheat with salt, crushed pepper, and a pinch of sugar.",
+          "5. Rest, Garnish & Serve: Turn off the heat, let flavors settle for 1 minute, garnish fresh, and serve hot."
         ]
       },
       {
@@ -2819,9 +2884,11 @@
           { name: "Lemon Juice or Tamarind", baseQty: 1, unit: "tbsp" }
         ],
         steps: [
-          "1. Crush garlic, jeera, and black pepper coarsely in a mortar.",
-          "2. Boil crushed tomatoes with haldi, salt, and 2 cups water for 8 minutes.",
-          "3. Temper with mustard seeds, curry leaves, and garlic mix; finish with lemon."
+          "1. Prep & Mise en Place: Wash, chop, and measure all listed ingredients before turning on the stove for smooth cooking (15 Mins total).",
+          "2. Base Prep: Crush garlic, jeera, and black pepper coarsely in a mortar.",
+          "3. Cook & Build Flavor: Boil crushed tomatoes with haldi, salt, and 2 cups water for 8 minutes. Keep the flame on medium so nothing scorches while textures develop.",
+          "4. Bring It Together: Temper with mustard seeds, curry leaves, and garlic mix; finish with lemon.",
+          "5. Rest, Garnish & Serve: Turn off the heat, let flavors settle for 1 minute, garnish fresh, and serve hot."
         ]
       },
       {
@@ -2850,9 +2917,11 @@
           { name: "Sugar", baseQty: 1.5, unit: "tsp" }
         ],
         steps: [
-          "1. Brew strong decoction in a traditional coffee filter with boiling water.",
-          "2. Pour decoction and sugar into a steel davara tumbler.",
-          "3. Froth vigorously with steaming milk between davara and tumbler."
+          "1. Prep & Mise en Place: Wash, chop, and measure all listed ingredients before turning on the stove for smooth cooking (10 Mins total).",
+          "2. Base Prep: Brew strong decoction in a traditional coffee filter with boiling water.",
+          "3. Cook & Build Flavor: Pour decoction and sugar into a steel davara tumbler. Keep the flame on medium so nothing scorches while textures develop.",
+          "4. Bring It Together: Froth vigorously with steaming milk between davara and tumbler.",
+          "5. Rest, Garnish & Serve: Turn off the heat, let flavors settle for 1 minute, garnish fresh, and serve hot."
         ]
       },
       {
@@ -2882,9 +2951,11 @@
           { name: "Mustard Seeds & Curry Leaves", baseQty: 0.5, unit: "tsp" }
         ],
         steps: [
-          "1. Churn curd and chilled water with salt, crushed ginger, and green chili.",
-          "2. Temper mustard seeds and curry leaves in a drop of oil and pour in.",
-          "3. Stir well and serve ice-cold."
+          "1. Prep & Measure: Wash, chop, and arrange all ingredients within arm's reach so assembly stays crisp and fast.",
+          "2. Base Prep: Churn curd and chilled water with salt, crushed ginger, and green chili.",
+          "3. Cook & Build Flavor: Temper mustard seeds and curry leaves in a drop of oil and pour in. Keep the flame on medium so nothing scorches while textures develop.",
+          "4. Bring It Together: Stir well and serve ice-cold.",
+          "5. Taste & Serve: Stir well, check sweetness or spice balance, and serve immediately at the right temperature."
         ]
       },
       {
@@ -2914,9 +2985,11 @@
           { name: "Water & Cardamom", baseQty: 1.5, unit: "cups" }
         ],
         steps: [
-          "1. Roast rava in 1 tbsp ghee until fragrant without browning.",
-          "2. Pour boiling water, cover 2 minutes, then fold in sugar.",
-          "3. Stir in remaining ghee and cardamom until silky and glossy."
+          "1. Prep & Measure: Wash, chop, and arrange all ingredients within arm's reach so assembly stays crisp and fast.",
+          "2. Base Prep: Roast rava in 1 tbsp ghee until fragrant without browning.",
+          "3. Cook & Build Flavor: Pour boiling water, cover 2 minutes, then fold in sugar. Keep the flame on medium so nothing scorches while textures develop.",
+          "4. Bring It Together: Stir in remaining ghee and cardamom until silky and glossy.",
+          "5. Rest, Garnish & Serve: Turn off the heat, let flavors settle for 1 minute, garnish fresh, and serve hot."
         ]
       },
       {
@@ -2945,9 +3018,11 @@
           { name: "Ghee & Ginger", baseQty: 2, unit: "tbsp" }
         ],
         steps: [
-          "1. Pressure cook rice and lightly roasted moong dal with salt until mushy.",
-          "2. Heat ghee and crackle jeera, whole black pepper, and grated ginger.",
-          "3. Fold sizzling tadka into warm pongal and serve."
+          "1. Prep & Mise en Place: Wash, chop, and measure all listed ingredients before turning on the stove for smooth cooking (20 Mins total).",
+          "2. Base Prep: Pressure cook rice and lightly roasted moong dal with salt until mushy.",
+          "3. Cook & Build Flavor: Heat ghee and crackle jeera, whole black pepper, and grated ginger. Keep the flame on medium so nothing scorches while textures develop.",
+          "4. Bring It Together: Fold sizzling tadka into warm pongal and serve.",
+          "5. Rest, Garnish & Serve: Turn off the heat, let flavors settle for 1 minute, garnish fresh, and serve hot."
         ]
       },
       {
@@ -2977,9 +3052,11 @@
           { name: "Lemon Juice & Green Chili", baseQty: 1, unit: "tbsp" }
         ],
         steps: [
-          "1. Rinse poha in a colander and drain completely so grains stay fluffy.",
-          "2. Fry peanuts in oil, pop mustard seeds, saute onion, potato, chili, and haldi.",
-          "3. Fold in poha, salt, and sugar pinch; steam 2 minutes and squeeze fresh lemon."
+          "1. Prep & Measure: Wash, chop, and arrange all ingredients within arm's reach so assembly stays crisp and fast.",
+          "2. Base Prep: Rinse poha in a colander and drain completely so grains stay fluffy.",
+          "3. Cook & Build Flavor: Fry peanuts in oil, pop mustard seeds, saute onion, potato, chili, and haldi. Keep the flame on medium so nothing scorches while textures develop.",
+          "4. Bring It Together: Fold in poha, salt, and sugar pinch; steam 2 minutes and squeeze fresh lemon.",
+          "5. Rest, Garnish & Serve: Turn off the heat, let flavors settle for 1 minute, garnish fresh, and serve hot."
         ]
       },
       {
@@ -3009,9 +3086,11 @@
           { name: "Butter or Oil & Bread/Pav", baseQty: 1, unit: "tbsp" }
         ],
         steps: [
-          "1. Saute onions and green chili in butter until translucent, then soften tomatoes.",
-          "2. Add haldi, chili powder, and salt; crack eggs directly into the pan.",
-          "3. Scramble softly until juicy and serve with toasted bread or pav."
+          "1. Prep & Measure: Wash, chop, and arrange all ingredients within arm's reach so assembly stays crisp and fast.",
+          "2. Base Prep: Saute onions and green chili in butter until translucent, then soften tomatoes.",
+          "3. Cook & Build Flavor: Add haldi, chili powder, and salt; crack eggs directly into the pan. Keep the flame on medium so nothing scorches while textures develop.",
+          "4. Bring It Together: Scramble softly until juicy and serve with toasted bread or pav.",
+          "5. Rest, Garnish & Serve: Turn off the heat, let flavors settle for 1 minute, garnish fresh, and serve hot."
         ]
       },
       {
@@ -3041,9 +3120,11 @@
           { name: "Sugar", baseQty: 2, unit: "tsp" }
         ],
         steps: [
-          "1. Boil water with crushed ginger and cardamom for 2 minutes.",
-          "2. Add tea leaves and sugar; simmer until deep amber.",
-          "3. Pour milk, bring to 2 rolling boils, and strain piping hot."
+          "1. Prep & Measure: Wash, chop, and arrange all ingredients within arm's reach so assembly stays crisp and fast.",
+          "2. Base Prep: Boil water with crushed ginger and cardamom for 2 minutes.",
+          "3. Cook & Build Flavor: Add tea leaves and sugar; simmer until deep amber. Keep the flame on medium so nothing scorches while textures develop.",
+          "4. Bring It Together: Pour milk, bring to 2 rolling boils, and strain piping hot.",
+          "5. Taste & Serve: Stir well, check sweetness or spice balance, and serve immediately at the right temperature."
         ]
       },
       {
@@ -3072,9 +3153,11 @@
           { name: "Sugar, Black Salt & Roasted Jeera", baseQty: 2, unit: "tbsp" }
         ],
         steps: [
-          "1. Dissolve sugar and black salt in chilled water.",
-          "2. Squeeze fresh lemon juice and stir in roasted jeera powder.",
-          "3. Serve over ice cubes with a slice of lemon."
+          "1. Prep & Measure: Wash, chop, and arrange all ingredients within arm's reach so assembly stays crisp and fast.",
+          "2. Base Prep: Dissolve sugar and black salt in chilled water.",
+          "3. Cook & Build Flavor: Squeeze fresh lemon juice and stir in roasted jeera powder. Keep the flame on medium so nothing scorches while textures develop.",
+          "4. Bring It Together: Serve over ice cubes with a slice of lemon.",
+          "5. Taste & Serve: Stir well, check sweetness or spice balance, and serve immediately at the right temperature."
         ]
       },
       {
@@ -3104,9 +3187,11 @@
           { name: "Olive Oil", baseQty: 1, unit: "tbsp" }
         ],
         steps: [
-          "1. Saute garlic, onion, and diced carrots in olive oil for 3 minutes.",
-          "2. Add crushed tomatoes, beans, oregano, and 3 cups veggie broth.",
-          "3. Simmer with small pasta until tender and top with herbs."
+          "1. Prep & Mise en Place: Wash, chop, and measure all listed ingredients before turning on the stove for smooth cooking (25 Mins total).",
+          "2. Base Prep: Saute garlic, onion, and diced carrots in olive oil for 3 minutes.",
+          "3. Cook & Build Flavor: Add crushed tomatoes, beans, oregano, and 3 cups veggie broth. Keep the flame on medium so nothing scorches while textures develop.",
+          "4. Bring It Together: Simmer with small pasta until tender and top with herbs.",
+          "5. Rest, Garnish & Serve: Turn off the heat, let flavors settle for 1 minute, garnish fresh, and serve hot."
         ]
       },
       {
@@ -3136,9 +3221,11 @@
           { name: "Cocoa Powder & Sugar", baseQty: 2, unit: "tbsp" }
         ],
         steps: [
-          "1. Whip cream cheese/mascarpone with powdered sugar until cloud-light.",
-          "2. Briefly dip biscuits in cooled espresso and layer inside glasses.",
-          "3. Pipe cream over top and dust generously with cocoa powder."
+          "1. Prep & Measure: Wash, chop, and arrange all ingredients within arm's reach so assembly stays crisp and fast.",
+          "2. Base Prep: Whip cream cheese/mascarpone with powdered sugar until cloud-light.",
+          "3. Cook & Build Flavor: Briefly dip biscuits in cooled espresso and layer inside glasses. Keep the flame on medium so nothing scorches while textures develop.",
+          "4. Bring It Together: Pipe cream over top and dust generously with cocoa powder.",
+          "5. Rest, Garnish & Serve: Turn off the heat, let flavors settle for 1 minute, garnish fresh, and serve hot."
         ]
       },
       {
@@ -3167,9 +3254,11 @@
           { name: "Grated Dark Chocolate", baseQty: 1, unit: "tsp" }
         ],
         steps: [
-          "1. Place two chilled scoops of vanilla gelato into a glass cup.",
-          "2. Pour freshly brewed piping-hot espresso directly over the gelato.",
-          "3. Dust with dark chocolate shavings and serve immediately."
+          "1. Prep & Measure: Wash, chop, and arrange all ingredients within arm's reach so assembly stays crisp and fast.",
+          "2. Base Prep: Place two chilled scoops of vanilla gelato into a glass cup.",
+          "3. Cook & Build Flavor: Pour freshly brewed piping-hot espresso directly over the gelato. Keep the flame on medium so nothing scorches while textures develop.",
+          "4. Bring It Together: Dust with dark chocolate shavings and serve immediately.",
+          "5. Rest, Garnish & Serve: Turn off the heat, let flavors settle for 1 minute, garnish fresh, and serve hot."
         ]
       },
       {
@@ -3199,9 +3288,11 @@
           { name: "Olive Oil or Cooking Oil", baseQty: 3, unit: "tbsp" }
         ],
         steps: [
-          "1. Boil pasta in salted water until al dente; reserve 1/2 cup pasta water.",
-          "2. Gently toast sliced garlic and chili flakes in oil until pale golden.",
-          "3. Toss pasta with garlic oil and pasta water until glossy."
+          "1. Prep & Mise en Place: Wash, chop, and measure all listed ingredients before turning on the stove for smooth cooking (15 Mins total).",
+          "2. Base Prep: Boil pasta in salted water until al dente; reserve 1/2 cup pasta water.",
+          "3. Cook & Build Flavor: Gently toast sliced garlic and chili flakes in oil until pale golden. Keep the flame on medium so nothing scorches while textures develop.",
+          "4. Bring It Together: Toss pasta with garlic oil and pasta water until glossy.",
+          "5. Rest, Garnish & Serve: Turn off the heat, let flavors settle for 1 minute, garnish fresh, and serve hot."
         ]
       },
       {
@@ -3230,9 +3321,11 @@
           { name: "Basil & Olive Oil", baseQty: 1, unit: "tbsp" }
         ],
         steps: [
-          "1. Layer mozzarella, juicy tomato slices, and basil leaves inside bread.",
-          "2. Brush outside with olive oil and grill on skillet until cheese melts.",
-          "3. Slice diagonally and finish with cracked black pepper."
+          "1. Prep & Mise en Place: Wash, chop, and measure all listed ingredients before turning on the stove for smooth cooking (12 Mins total).",
+          "2. Base Prep: Layer mozzarella, juicy tomato slices, and basil leaves inside bread.",
+          "3. Cook & Build Flavor: Brush outside with olive oil and grill on skillet until cheese melts. Keep the flame on medium so nothing scorches while textures develop.",
+          "4. Bring It Together: Slice diagonally and finish with cracked black pepper.",
+          "5. Rest, Garnish & Serve: Turn off the heat, let flavors settle for 1 minute, garnish fresh, and serve hot."
         ]
       },
       {
@@ -3262,9 +3355,11 @@
           { name: "Toasted Bread Croutons", baseQty: 0.5, unit: "cup" }
         ],
         steps: [
-          "1. Saute garlic and onion in butter, add tomatoes and simmer 12 minutes.",
-          "2. Blend with fresh basil until silky, then strain into pot.",
-          "3. Swirl in cream and serve hot with crisp croutons."
+          "1. Prep & Mise en Place: Wash, chop, and measure all listed ingredients before turning on the stove for smooth cooking (20 Mins total).",
+          "2. Base Prep: Saute garlic and onion in butter, add tomatoes and simmer 12 minutes.",
+          "3. Cook & Build Flavor: Blend with fresh basil until silky, then strain into pot. Keep the flame on medium so nothing scorches while textures develop.",
+          "4. Bring It Together: Swirl in cream and serve hot with crisp croutons.",
+          "5. Rest, Garnish & Serve: Turn off the heat, let flavors settle for 1 minute, garnish fresh, and serve hot."
         ]
       },
       {
@@ -3294,9 +3389,11 @@
           { name: "Black Pepper & Oregano", baseQty: 0.5, unit: "tsp" }
         ],
         steps: [
-          "1. Brown sliced mushrooms with garlic and onion in butter.",
-          "2. Blend 3/4 of the mushrooms with stock/water, leaving some chunky.",
-          "3. Stir in milk, simmer 3 minutes, and season generously with pepper."
+          "1. Prep & Mise en Place: Wash, chop, and measure all listed ingredients before turning on the stove for smooth cooking (20 Mins total).",
+          "2. Base Prep: Brown sliced mushrooms with garlic and onion in butter.",
+          "3. Cook & Build Flavor: Blend 3/4 of the mushrooms with stock/water, leaving some chunky. Keep the flame on medium so nothing scorches while textures develop.",
+          "4. Bring It Together: Stir in milk, simmer 3 minutes, and season generously with pepper.",
+          "5. Rest, Garnish & Serve: Turn off the heat, let flavors settle for 1 minute, garnish fresh, and serve hot."
         ]
       },
       {
@@ -3326,9 +3423,11 @@
           { name: "Baking Powder", baseQty: 0.25, unit: "tsp" }
         ],
         steps: [
-          "1. Whisk flour, cocoa, sugar, and baking powder directly inside a microwave mug.",
-          "2. Stir in milk and oil until smooth batter forms with zero lumps.",
-          "3. Microwave 70 seconds until puffed and fudgy in the center."
+          "1. Prep & Measure: Wash, chop, and arrange all ingredients within arm's reach so assembly stays crisp and fast.",
+          "2. Base Prep: Whisk flour, cocoa, sugar, and baking powder directly inside a microwave mug.",
+          "3. Cook & Build Flavor: Stir in milk and oil until smooth batter forms with zero lumps. Keep the flame on medium so nothing scorches while textures develop.",
+          "4. Bring It Together: Microwave 70 seconds until puffed and fudgy in the center.",
+          "5. Rest, Garnish & Serve: Turn off the heat, let flavors settle for 1 minute, garnish fresh, and serve hot."
         ]
       },
       {
@@ -3357,9 +3456,11 @@
           { name: "Chilled Milk & Ice", baseQty: 1, unit: "cup" }
         ],
         steps: [
-          "1. Whisk coffee, cocoa, sugar, and 2 tbsp warm water until frothy.",
-          "2. Fill a glass with ice cubes and pour chilled milk.",
-          "3. Pour coffee-chocolate mix on top and swirl."
+          "1. Prep & Mise en Place: Wash, chop, and measure all listed ingredients before turning on the stove for smooth cooking (5 Mins total).",
+          "2. Base Prep: Whisk coffee, cocoa, sugar, and 2 tbsp warm water until frothy.",
+          "3. Cook & Build Flavor: Fill a glass with ice cubes and pour chilled milk. Keep the flame on medium so nothing scorches while textures develop.",
+          "4. Bring It Together: Pour coffee-chocolate mix on top and swirl.",
+          "5. Rest, Garnish & Serve: Turn off the heat, let flavors settle for 1 minute, garnish fresh, and serve hot."
         ]
       },
       {
@@ -3388,9 +3489,11 @@
           { name: "Sugar & Butter", baseQty: 1, unit: "tbsp" }
         ],
         steps: [
-          "1. Whisk egg, milk, sugar, and a pinch of cinnamon in a shallow bowl.",
-          "2. Dip bread slices on both sides for 10 seconds.",
-          "3. Toast in melted butter on a tawa until caramelized golden."
+          "1. Prep & Mise en Place: Wash, chop, and measure all listed ingredients before turning on the stove for smooth cooking (10 Mins total).",
+          "2. Base Prep: Whisk egg, milk, sugar, and a pinch of cinnamon in a shallow bowl.",
+          "3. Cook & Build Flavor: Dip bread slices on both sides for 10 seconds. Keep the flame on medium so nothing scorches while textures develop.",
+          "4. Bring It Together: Toast in melted butter on a tawa until caramelized golden.",
+          "5. Rest, Garnish & Serve: Turn off the heat, let flavors settle for 1 minute, garnish fresh, and serve hot."
         ]
       },
       {
@@ -3420,9 +3523,11 @@
           { name: "Cornflour Slurry", baseQty: 1, unit: "tbsp" }
         ],
         steps: [
-          "1. Saute ginger, garlic, and veggies on high heat for 2 minutes.",
-          "2. Pour 3 cups water with soy sauce, vinegar, chili sauce, and pepper.",
-          "3. Thicken with cornflour slurry and simmer 2 minutes."
+          "1. Prep & Mise en Place: Wash, chop, and measure all listed ingredients before turning on the stove for smooth cooking (15 Mins total).",
+          "2. Base Prep: Saute ginger, garlic, and veggies on high heat for 2 minutes.",
+          "3. Cook & Build Flavor: Pour 3 cups water with soy sauce, vinegar, chili sauce, and pepper. Keep the flame on medium so nothing scorches while textures develop.",
+          "4. Bring It Together: Thicken with cornflour slurry and simmer 2 minutes.",
+          "5. Rest, Garnish & Serve: Turn off the heat, let flavors settle for 1 minute, garnish fresh, and serve hot."
         ]
       },
       {
@@ -3451,9 +3556,11 @@
           { name: "Cornflour Slurry & Black Pepper", baseQty: 1, unit: "tbsp" }
         ],
         steps: [
-          "1. Simmer crushed and whole corn kernels with diced veggies in 3 cups water.",
-          "2. Stir in cornflour slurry slowly until glossy and velvety.",
-          "3. Season with salt, cracked white/black pepper, and vinegar drops."
+          "1. Prep & Mise en Place: Wash, chop, and measure all listed ingredients before turning on the stove for smooth cooking (15 Mins total).",
+          "2. Base Prep: Simmer crushed and whole corn kernels with diced veggies in 3 cups water.",
+          "3. Cook & Build Flavor: Stir in cornflour slurry slowly until glossy and velvety. Keep the flame on medium so nothing scorches while textures develop.",
+          "4. Bring It Together: Season with salt, cracked white/black pepper, and vinegar drops.",
+          "5. Rest, Garnish & Serve: Turn off the heat, let flavors settle for 1 minute, garnish fresh, and serve hot."
         ]
       },
       {
@@ -3482,9 +3589,11 @@
           { name: "Fried Crispy Noodles", baseQty: 0.5, unit: "cup" }
         ],
         steps: [
-          "1. Flash-fry ginger, garlic, and chopped veggies in a hot wok.",
-          "2. Add water, dark soy sauce, chili sauce, and thicken with cornflour.",
-          "3. Ladle piping hot into bowls and crown with crunchy fried noodles."
+          "1. Prep & Mise en Place: Wash, chop, and measure all listed ingredients before turning on the stove for smooth cooking (18 Mins total).",
+          "2. Base Prep: Flash-fry ginger, garlic, and chopped veggies in a hot wok.",
+          "3. Cook & Build Flavor: Add water, dark soy sauce, chili sauce, and thicken with cornflour. Keep the flame on medium so nothing scorches while textures develop.",
+          "4. Bring It Together: Ladle piping hot into bowls and crown with crunchy fried noodles.",
+          "5. Rest, Garnish & Serve: Turn off the heat, let flavors settle for 1 minute, garnish fresh, and serve hot."
         ]
       },
       {
@@ -3513,9 +3622,11 @@
           { name: "Ripe Mango Slices", baseQty: 1, unit: "whole" }
         ],
         steps: [
-          "1. Warm coconut milk with sugar and a pinch of salt until dissolved.",
-          "2. Fold sweet coconut milk into warm cooked rice and rest 10 minutes.",
-          "3. Serve plated beside ripe mango slices and extra coconut drizzle."
+          "1. Prep & Measure: Wash, chop, and arrange all ingredients within arm's reach so assembly stays crisp and fast.",
+          "2. Base Prep: Warm coconut milk with sugar and a pinch of salt until dissolved.",
+          "3. Cook & Build Flavor: Fold sweet coconut milk into warm cooked rice and rest 10 minutes. Keep the flame on medium so nothing scorches while textures develop.",
+          "4. Bring It Together: Serve plated beside ripe mango slices and extra coconut drizzle.",
+          "5. Rest, Garnish & Serve: Turn off the heat, let flavors settle for 1 minute, garnish fresh, and serve hot."
         ]
       },
       {
@@ -3544,9 +3655,11 @@
           { name: "Condensed Milk or Milk & Ice", baseQty: 0.5, unit: "cup" }
         ],
         steps: [
-          "1. Steep tea leaves with spice in boiling water for 5 minutes and strain.",
-          "2. Stir in sugar until melted and chill over a tall glass of ice.",
-          "3. Float cold milk or condensed milk on top for a layered swirl."
+          "1. Prep & Measure: Wash, chop, and arrange all ingredients within arm's reach so assembly stays crisp and fast.",
+          "2. Base Prep: Steep tea leaves with spice in boiling water for 5 minutes and strain.",
+          "3. Cook & Build Flavor: Stir in sugar until melted and chill over a tall glass of ice. Keep the flame on medium so nothing scorches while textures develop.",
+          "4. Bring It Together: Float cold milk or condensed milk on top for a layered swirl.",
+          "5. Taste & Serve: Stir well, check sweetness or spice balance, and serve immediately at the right temperature."
         ]
       },
       {
@@ -3575,9 +3688,11 @@
           { name: "Chilled Milk & Ice", baseQty: 1, unit: "cup" }
         ],
         steps: [
-          "1. Whisk matcha powder with 2 tbsp warm water and honey until foamy.",
-          "2. Pour cold milk into an ice-filled glass.",
-          "3. Slowly pour emerald matcha shot over milk and stir."
+          "1. Prep & Mise en Place: Wash, chop, and measure all listed ingredients before turning on the stove for smooth cooking (5 Mins total).",
+          "2. Base Prep: Whisk matcha powder with 2 tbsp warm water and honey until foamy.",
+          "3. Cook & Build Flavor: Pour cold milk into an ice-filled glass. Keep the flame on medium so nothing scorches while textures develop.",
+          "4. Bring It Together: Slowly pour emerald matcha shot over milk and stir.",
+          "5. Rest, Garnish & Serve: Turn off the heat, let flavors settle for 1 minute, garnish fresh, and serve hot."
         ]
       }
         ];
@@ -3891,13 +4006,13 @@
 
         return `
           <!-- COMPACT REFERENCE CARD (2-up Phone / 4-up Laptop) -->
-          <div onclick="openRecipeDetailModal('${recipe.id}')" class="group cursor-pointer flex flex-col">
+          <div onclick="openRecipeDetailModal('${recipe.id}')" class="group cursor-pointer flex flex-col relative rounded-[22px] overflow-visible card-gradient-merge transition-transform duration-200 hover:-translate-y-1 p-2.5 sm:p-3" style="--card-top-bg:${theme.bg}; color:${theme.ink}; border:1px solid ${theme.border};">
 
             <!-- TOP COLORED VISUAL FRAME -->
-            <div class="figma-card p-2 sm:p-3 overflow-hidden transition-transform duration-200 group-hover:-translate-y-1 flex flex-col justify-between" style="background-color:${theme.bg}; color:${theme.ink}; border:1px solid ${theme.border};">
+            <div class="flex flex-col justify-between">
 
               <!-- Top-Right Circular Spotlight -->
-              <div class="absolute -top-8 -right-8 w-28 h-28 sm:w-32 sm:h-32 rounded-full pointer-events-none" style="background:${theme.spotlight};"></div>
+              
 
               <!-- Top Meta Row (Diet + Time on left, Rating + Heart on right) -->
               <div class="relative z-10 flex items-center justify-between gap-1">
@@ -3916,23 +4031,14 @@
                 </div>
               </div>
 
-              <!-- CENTER HAND-PAINTED WATERCOLOR CUTOUT -->
-              <div class="ink-food-art relative z-10 mx-auto my-0.5 w-20 h-20 sm:w-24 sm:h-24 lg:w-28 lg:h-28 flex items-center justify-center select-none transition-transform duration-300 group-hover:scale-105">
+                            <!-- CENTER LARGE CIRCULAR FOOD IMAGE (Touching Left/Right Edges) -->
+              <div class="ink-food-art relative z-20 -mx-3 sm:-mx-4 my-2 aspect-square rounded-full drop-shadow-md flex items-center justify-center select-none transition-transform duration-300 group-hover:scale-105">
                 ${foodArt}
-              </div>
-
-              <!-- Bottom Row Inside Frame: Cuisine/Pantry Pill + Compact Reel Trigger -->
-              <div class="relative z-10 flex items-center justify-between gap-1 pt-0.5">
-                ${statusBadge}
-                <button type="button" onclick="event.stopPropagation(); openReelModal('${recipe.id}')" class="px-2 py-0.5 rounded-full font-bold text-[10px] flex items-center gap-1 transition cursor-pointer hover:opacity-85 shrink-0" style="background:${theme.pillBg}; border:1px solid ${theme.divider}; color:${theme.ink};" title="Watch 36s Reel">
-                  <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="1.5"/><path d="M16 10l5-3v10l-5-3"/></svg>
-                  <span>Reel</span>
-                </button>
               </div>
             </div>
 
             <!-- COMPACT TITLE + 2-LINE INGREDIENTS + ARROW BELOW CARD (Reference Layout) -->
-            <div class="pt-2 px-1 flex flex-col gap-0.5">
+            <div class="relative z-10 pt-2 px-0.5 flex flex-col gap-0.5 mt-auto">
               <div class="flex items-center justify-between gap-1">
                 <h3 class="font-baloo font-extrabold text-[15px] sm:text-base leading-tight text-black card-clamp-1 group-hover:text-[#E53935] transition">
                   ${recipe.name}
@@ -3974,6 +4080,88 @@
       document.getElementById('recipe-detail-modal').classList.add('hidden');
     }
 
+    const JUGAAD_SWAPS_DB = [
+      { keys: ['cheese', 'mozzarella', 'cheddar', 'parmesan'], missing: 'cheese', swap: 'Use grated paneer + a pinch of salt, or 1 tbsp butter + nutritional yeast for richness.' },
+      { keys: ['butter', 'makhan'], missing: 'butter', swap: 'Swap 1:1 with desi ghee or neutral cooking oil + a pinch of salt.' },
+      { keys: ['cream', 'heavy cream', 'malai'], missing: 'heavy cream', swap: 'Whisk fresh doodh malai or thick curd (dahi) with 1 tsp melted butter.' },
+      { keys: ['mayo', 'mayonnaise'], missing: 'mayo', swap: 'Mix hung curd (dahi) + 1 tsp olive oil + mustard + pinch of sugar.' },
+      { keys: ['spring onion', 'scallion'], missing: 'spring onions', swap: 'Use finely chopped regular red onions + fresh coriander leaves.' },
+      { keys: ['lemon', 'lime', 'nimbu'], missing: 'lemon juice', swap: 'Use 1/2 tsp amchur (dry mango powder) or 1/2 tsp white/apple cider vinegar.' },
+      { keys: ['paneer', 'cottage cheese'], missing: 'paneer', swap: 'Use firm tofu, boiled potato cubes, or halloumi.' },
+      { keys: ['garlic', 'lahsun'], missing: 'garlic', swap: 'Use 1/4 tsp garlic powder or a pinch of hing (asafoetida) for aroma.' },
+      { keys: ['ginger', 'adrak'], missing: 'ginger', swap: 'Use 1/4 tsp dry ginger powder (saunth) or a dash of ground nutmeg.' },
+      { keys: ['soy sauce'], missing: 'soy sauce', swap: 'Mix 1 tbsp Worcestershire sauce or balsamic vinegar + pinch of salt.' },
+      { keys: ['vinegar'], missing: 'vinegar', swap: 'Use equal amount of fresh lemon/lime juice or tamarind water.' },
+      { keys: ['cornflour', 'cornstarch'], missing: 'cornflour', swap: 'Use 1:1 arrowroot powder, rice flour, or maida (all-purpose flour).' },
+      { keys: ['curd', 'dahi', 'yogurt'], missing: 'curd / dahi', swap: 'Use buttermilk (chaas) or 1 tbsp lemon juice stirred into 1 cup milk.' },
+      { keys: ['oregano', 'basil', 'herbs'], missing: 'Italian herbs', swap: 'Use crushed kasuri methi, ajwain, or dried mint leaves.' },
+      { keys: ['egg', 'eggs'], missing: 'egg', swap: 'For baking/binding: 1 tbsp flaxseed + 3 tbsp water, or 2 tbsp mashed banana/curd.' },
+      { keys: ['milk'], missing: 'milk', swap: 'Use watered-down malai, coconut milk, or almond/soy milk.' },
+      { keys: ['sugar'], missing: 'sugar', swap: 'Swap 1:1 with jaggery (gud), honey, or date syrup.' }
+    ];
+
+    function filterJugaadSwaps(query, recipeId) {
+      const container = document.getElementById('jugaad-swaps-list');
+      if (!container) return;
+      const q = (query || '').toLowerCase().trim();
+      const recipe = RECIPES_DATA.find(r => r.id === recipeId);
+      const list = q
+        ? JUGAAD_SWAPS_DB.filter(item => item.keys.some(k => k.includes(q)) || item.missing.includes(q) || item.swap.toLowerCase().includes(q))
+        : (recipe ? getJugaadSwaps(recipe) : JUGAAD_SWAPS_DB.slice(0, 2));
+
+      if (list.length === 0) {
+        container.innerHTML = `<div class="text-xs text-stone-500 bg-stone-50 rounded-xl p-2.5 border border-stone-200">No exact match for "<strong>${query}</strong>" — try butter, cheese, cream, lemon, or herbs!</div>`;
+        return;
+      }
+      container.innerHTML = list.slice(0, 3).map(s => `
+        <div class="flex items-start gap-2 text-xs text-stone-700 bg-amber-50/70 rounded-xl p-2.5 border border-amber-200/80">
+          <span class="shrink-0 text-amber-600 font-extrabold">🔄</span>
+          <span><strong>No ${s.missing}?</strong> ${s.swap}</span>
+        </div>
+      `).join('');
+    }
+
+    function getJugaadSwaps(recipe) {
+      const ingText = recipe.ingredients.map(i => i.name.toLowerCase()).join(' ');
+      const swaps = [];
+      if (ingText.includes('cream') || ingText.includes('mayo')) {
+        swaps.push({ missing: 'heavy cream / mayo', swap: 'Whisk thick dahi (curd) with 1 tsp melted butter.' });
+      }
+      if (ingText.includes('cheese') || ingText.includes('mozzarella') || ingText.includes('parmesan')) {
+        swaps.push({ missing: 'cheese', swap: 'Use grated paneer + a pinch of salt, or 1 tbsp butter for richness.' });
+      }
+      if (ingText.includes('spring onion') || ingText.includes('scallion')) {
+        swaps.push({ missing: 'spring onions', swap: 'Use regular red onions + chopped fresh coriander.' });
+      }
+      if (ingText.includes('butter')) {
+        swaps.push({ missing: 'butter', swap: 'Swap 1:1 with ghee or neutral cooking oil.' });
+      }
+      if (ingText.includes('lemon') || ingText.includes('lime')) {
+        swaps.push({ missing: 'lemon juice', swap: 'Use a pinch of amchur (dry mango powder) or 1/2 tsp vinegar.' });
+      }
+      if (swaps.length === 0) {
+        swaps.push(
+          { missing: 'fresh herbs', swap: 'Use a pinch of kasuri methi or dried oregano for instant aroma.' },
+          { missing: 'specialty spice', swap: '1/2 tsp garam masala + black pepper works in almost any pinch!' }
+        );
+      }
+      return swaps.slice(0, 2);
+    }
+
+    function shareRecipe(recipeId) {
+      const recipe = RECIPES_DATA.find(r => r.id === recipeId);
+      if (!recipe) return;
+      const text = `Check out ${recipe.fullName} (${recipe.readyIn}) on Witchin!`;
+      const url = window.location.href;
+      if (navigator.share) {
+        navigator.share({ title: recipe.fullName, text, url }).catch(() => {});
+      } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(`${text} ${url}`).then(() => {
+          alert('Recipe link copied to clipboard! Ready to paste & share.');
+        }).catch(() => {});
+      }
+    }
+
     function renderRecipeDetailModal() {
       if (!activeDetailRecipeId) return;
       const recipe = RECIPES_DATA.find(r => r.id === activeDetailRecipeId);
@@ -3990,8 +4178,21 @@
         return `<li class="flex items-start gap-2 text-xs text-black"><span class="text-[#E53935] font-bold">•</span><span><strong>${scaledQty} ${ing.unit}</strong> ${ing.name}</span></li>`;
       }).join('');
 
-      const stepsHtml = recipe.steps.map(step => `
-        <li class="text-xs text-[#4A4A4A] leading-relaxed bg-stone-50 rounded-xl p-2.5 border border-stone-200/80">${step}</li>
+      const stepsHtml = recipe.steps.map((step, idx) => {
+        const num = String(idx + 1).padStart(2, '0');
+        return `
+        <li onclick="this.classList.toggle('step-checked')" class="step-card cursor-pointer flex items-start gap-2.5 text-xs text-[#4A4A4A] leading-relaxed bg-stone-50 hover:bg-stone-100/80 rounded-xl p-2.5 border border-stone-200/80 transition">
+          <span class="shrink-0 w-6 h-6 rounded-lg bg-[#E53935]/10 text-[#E53935] font-extrabold text-[11px] flex items-center justify-center">${num}</span>
+          <span class="flex-1 pt-0.5">${step}</span>
+        </li>`;
+      }).join('');
+
+      const jugaadSwaps = getJugaadSwaps(recipe);
+      const jugaadHtml = jugaadSwaps.map(s => `
+        <div class="flex items-start gap-2 text-xs text-stone-700 bg-amber-50/70 rounded-xl p-2.5 border border-amber-200/80">
+          <span class="shrink-0 text-amber-600 font-extrabold">🔄</span>
+          <span><strong>No ${s.missing}?</strong> ${s.swap}</span>
+        </div>
       `).join('');
 
       const dietIcon = recipe.isVeg
@@ -4013,11 +4214,11 @@
           </div>
 
           <div class="relative z-10 flex items-center gap-4 mt-2">
-            <div class="ink-food-art w-24 h-24 sm:w-28 sm:h-28 shrink-0 flex items-center justify-center">
+            <div class="ink-food-art w-32 h-32 sm:w-36 sm:h-36 shrink-0 flex items-center justify-center">
               ${foodArt}
             </div>
             <div class="min-w-0 flex-1 space-y-1">
-              <h3 class="text-xl sm:text-2xl font-extrabold font-baloo leading-tight uppercase" style="color:${theme.ink};">${recipe.fullName}</h3>
+              <h3 class="text-base sm:text-lg font-extrabold font-baloo leading-tight uppercase" style="color:${theme.ink};">${recipe.fullName}</h3>
               <p class="text-xs font-semibold" style="color:${theme.muted};">${recipe.mood} • ${recipe.calories} kcal</p>
               <div class="flex flex-wrap items-center gap-2 pt-1 text-xs font-bold" style="color:${theme.ink};">
                 <span>⏱ ${recipe.readyIn}</span>
@@ -4045,21 +4246,37 @@
           </div>
 
           <div class="space-y-2">
-            <h4 class="text-xs font-extrabold uppercase tracking-wider text-black">Quick Recipe Steps</h4>
+            <div class="flex items-center justify-between">
+              <h4 class="text-xs font-extrabold uppercase tracking-wider text-black">Quick Recipe Steps</h4>
+              <span class="text-[10px] font-semibold text-stone-400">Tap step to check off</span>
+            </div>
             <ol class="space-y-2">
               ${stepsHtml}
             </ol>
+          </div>
+
+                    <div class="space-y-2">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-amber-700 flex items-center gap-1.5">
+              <span>✨</span><span>Jugaad Swaps (Missing an ingredient?)</span>
+            </h4>
+            <input type="text" id="jugaad-search-input" oninput="filterJugaadSwaps(this.value, '${recipe.id}')" placeholder="Search missing ingredient (e.g. cheese, butter, cream)..." class="w-full px-3 py-2 text-xs rounded-xl border border-amber-200 bg-white focus:outline-none focus:border-[#E53935] text-black placeholder:text-stone-400">
+            <div id="jugaad-swaps-list" class="space-y-1.5">
+              ${jugaadHtml}
+            </div>
           </div>
         </div>
 
         <div class="p-4 bg-stone-50 border-t border-stone-200 flex items-center gap-2 shrink-0">
           <button type="button" onclick="closeRecipeDetailModal(); openReelModal('${recipe.id}')" class="flex-1 py-3 bg-[#E53935] hover:bg-[#C62828] text-white rounded-2xl font-extrabold font-baloo text-sm flex items-center justify-center gap-1.5 shadow-sm transition cursor-pointer">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="1.5"/><path d="M16 10l5-3v10l-5-3"/></svg>
-            <span>36s Reel</span>
+            <span>YouTube Short</span>
           </button>
           <button type="button" onclick="addRecipeToGroceryList('${recipe.id}')" class="px-3 py-3 rounded-2xl border border-stone-200 bg-white hover:border-[#E53935] text-black font-extrabold text-xs flex items-center gap-1.5 cursor-pointer transition" title="Add ingredients to My Grocery list">
             <svg class="w-4 h-4 text-[#4A4A4A]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h3l2.2 10.5h11.3L21 7H6"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg>
             <span>+ Grocery</span>
+          </button>
+          <button type="button" onclick="shareRecipe('${recipe.id}')" class="px-3 py-3 rounded-2xl border border-stone-200 bg-white hover:border-[#E53935] text-black font-extrabold text-xs flex items-center gap-1 cursor-pointer transition" title="Share recipe">
+            <svg class="w-4 h-4 text-[#4A4A4A]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
           </button>
           <button type="button" onclick="toggleSaveRecipe('${recipe.id}')" class="px-3 py-3 rounded-2xl border border-stone-200 bg-white hover:border-[#E53935] font-extrabold text-xs flex items-center gap-1 cursor-pointer transition" style="color:${isSaved ? '#E53935' : '#1A1A1A'};">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="${isSaved ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.7-9-9.2C1.7 7.6 4.4 4.5 7.8 4.5c1.9 0 3.4 1 4.2 2.3.8-1.3 2.3-2.3 4.2-2.3 3.4 0 6.1 3.1 4.8 6.8-1.5 4.5-9 9.2-9 9.2z"/></svg>
@@ -5000,8 +5217,8 @@
       }
     }
 
-    // Modal Video Reel Controls
-    function openReelModal(recipeId) {
+    // Direct YouTube Short Redirect (30s Reel)
+        function openReelModal(recipeId) {
       const recipe = RECIPES_DATA.find(r => r.id === recipeId);
       if (!recipe) return;
 
@@ -5011,10 +5228,13 @@
       }
 
       activeReelRecipe = recipe;
-      document.getElementById('modal-dish-title').innerText = `${recipe.fullName} • Reel`;
-      document.getElementById('fallback-link').href = recipe.videoUrl.replace("/embed/", "/shorts/");
-
-      setReelMode('youtube');
+      activeReelRecipeId = recipeId;
+      const titleEl = document.getElementById('modal-dish-title');
+      if (titleEl) titleEl.innerText = recipe.fullName;
+      const fallback = document.getElementById('fallback-link');
+      if (fallback) fallback.href = recipe.videoUrl.replace('/embed/', '/shorts/');
+      const iframe = document.getElementById('reel-iframe');
+      if (iframe) iframe.src = recipe.videoUrl + '?autoplay=1&playsinline=1&rel=0';
       document.getElementById('reel-modal').classList.remove('hidden');
     }
 
@@ -5126,22 +5346,22 @@
         const r2 = RECIPES_DATA.find(r => r.id === ids[2]);
 
         return `
-          <div onclick="openSavedCategory('${cat.id}')" class="group cursor-pointer space-y-1.5">
-            <!-- 3-Pane Bento Collage Thumbnail (Exact Hand-Drawn Reference) -->
-            <div class="rounded-[22px] overflow-hidden border border-stone-200/90 bg-white shadow-sm group-hover:-translate-y-1 group-hover:shadow-md transition-all duration-200">
-              ${renderSavedCollageSlot(r0, true, cat.coverPhoto)}
-              <div class="grid grid-cols-2 gap-0.5 bg-stone-200/70 border-t border-stone-200/70">
-                ${renderSavedCollageSlot(r1, false, '')}
-                ${renderSavedCollageSlot(r2, false, '')}
+          <div onclick="openSavedCategory('${cat.id}')" class="group cursor-pointer">
+            <!-- 3-Pane Bento Collage Thumbnail with Centered Overlay Title -->
+            <div class="relative rounded-[22px] overflow-hidden border border-stone-200/90 bg-stone-900 shadow-sm group-hover:-translate-y-1 group-hover:shadow-md transition-all duration-200">
+              <div class="opacity-45 group-hover:opacity-60 transition-opacity duration-200">
+                ${renderSavedCollageSlot(r0, true, cat.coverPhoto)}
+                <div class="grid grid-cols-2 gap-0.5 bg-stone-200/70 border-t border-stone-200/70">
+                  ${renderSavedCollageSlot(r1, false, '')}
+                  ${renderSavedCollageSlot(r2, false, '')}
+                </div>
               </div>
-            </div>
-            <!-- Category Title Under Card -->
-            <div class="px-1 flex items-center justify-between gap-1">
-              <div class="min-w-0">
-                <h3 class="font-baloo font-extrabold text-base sm:text-lg text-black leading-tight truncate group-hover:text-[#E53935] transition">
+              <!-- Centered Title Overlay -->
+              <div class="absolute inset-0 flex flex-col items-center justify-center text-center p-3 z-10 pointer-events-none">
+                <h3 class="font-baloo font-extrabold text-lg sm:text-xl text-white drop-shadow-md leading-tight group-hover:scale-105 transition-transform">
                   ${cat.title}
                 </h3>
-                <p class="text-[11px] text-[#4A4A4A] font-semibold">${ids.length} ${ids.length === 1 ? 'recipe' : 'recipes'}</p>
+                <p class="text-[11px] text-white/90 font-bold mt-0.5 drop-shadow">${ids.length} ${ids.length === 1 ? 'recipe' : 'recipes'}</p>
               </div>
             </div>
           </div>
@@ -5195,8 +5415,8 @@
         const isSaved = savedRecipeIds.has(recipe.id);
         const ingredientSummary = recipe.ingredients.map(i => i.name).join(', ');
         return `
-          <div onclick="openRecipeDetailModal('${recipe.id}')" class="group cursor-pointer flex flex-col">
-            <div class="figma-card p-2 sm:p-3 overflow-hidden transition-transform duration-200 group-hover:-translate-y-1 flex flex-col justify-between" style="background-color:${theme.bg}; color:${theme.ink}; border:1px solid ${theme.border};">
+          <div onclick="openRecipeDetailModal('${recipe.id}')" class="group cursor-pointer flex flex-col relative rounded-[22px] overflow-visible card-gradient-merge transition-transform duration-200 hover:-translate-y-1 p-2.5 sm:p-3" style="--card-top-bg:${theme.bg}; color:${theme.ink}; border:1px solid ${theme.border};">
+            <div class="flex flex-col justify-between">
               <div class="absolute -top-8 -right-8 w-28 h-28 rounded-full pointer-events-none" style="background:${theme.spotlight};"></div>
               <div class="relative z-10 flex items-center justify-between gap-1">
                 <span class="text-[10px] font-bold truncate" style="color:${theme.ink};">${recipe.readyIn}</span>
@@ -5214,7 +5434,7 @@
                 </button>
               </div>
             </div>
-            <div class="pt-2 px-1 flex flex-col gap-0.5">
+            <div class="relative z-10 pt-2 px-0.5 flex flex-col gap-0.5 mt-auto">
               <h3 class="font-baloo font-extrabold text-[15px] sm:text-base leading-tight text-black card-clamp-1 group-hover:text-[#E53935] transition">${recipe.name}</h3>
               <div class="flex items-end justify-between gap-1.5">
                 <p class="text-[11px] sm:text-xs text-[#4A4A4A] font-sans-clean leading-snug card-clamp-2 flex-1">${ingredientSummary}</p>
